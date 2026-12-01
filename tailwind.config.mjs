@@ -4,9 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        montserrat: ['"Montserrat"', "sans-serif"],
-        opensans: ['"Open Sans"', "sans-serif"],
-        roboto: ['"Roboto"', "sans-serif"],
+        // Loaded from Google Fonts in src/layouts/BaseLayout.astro
         kalam: ['"Kalam"', "cursive"],
       },
       keyframes: {
@@ -14,9 +12,15 @@ export default {
           "0%": { width: "0" },
           "100%": { width: "100%" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
       },
       animation: {
         typing: "typing 4s",
+        // Contact form success dialog
+        "fade-in": "fade-in 200ms ease-out",
       },
     },
   },

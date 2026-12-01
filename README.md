@@ -1,1 +1,79 @@
 # Portfolio
+
+Personal portfolio of Ronak Hingonia, built with [Astro](https://astro.build), React and Tailwind CSS, using [Bun](https://bun.sh) as the package manager and runtime. The site is fully static and deploys to Vercel.
+
+## Commands
+
+| Command                       | What it does                                          |
+| ----------------------------- | ----------------------------------------------------- |
+| `bun install`                 | Install dependencies                                  |
+| `bun run dev`                 | Start the dev server at `http://localhost:4321`       |
+| `bun run build`               | Build the static site into `dist/`                    |
+| `bun run preview`             | Serve the production build locally                    |
+| `bun run check`               | Type-check Astro, TypeScript and React files          |
+| `bun run images:webp <files>` | Convert screenshots to lossless WebP (see **Images**) |
+
+The scripts call Astro through `bun x astro` rather than the `node_modules/.bin` launchers. On Windows with Smart App Control enabled, the unsigned `.exe` launchers that Bun generates are blocked, and `bun x` avoids them.
+
+## Project structure
+
+```text
+public/                     Served as-is at the site root
+├─ documents/               PDFs linked from the site (CV, notes)
+├─ z11.jpg                  Social preview image (og:image)
+└─ favicons, site.webmanifest
+scripts/
+└─ to-webp.ts               Lossless WebP converter (`bun run images:webp`)
+src/
+├─ assets/images/           Images processed and fingerprinted by Astro
+│  ├─ about/                Logos used in the About section
+│  ├─ leetcode/             "Kind words" reel: 1.webp, 2.webp, … (auto-discovered)
+│  ├─ projects/             Project cover images
+│  └─ profile.jpg           Hero photo
+├─ components/
+│  ├─ layout/               Header, Footer, WelcomeMessage (page chrome)
+│  ├─ sections/             One component per page section (Hero, About, …)
+│  └─ ui/                   Reusable pieces (SectionHeading, ProjectCard, DocumentCard)
+├─ data/                    All site content: edit these to update the site
+│  ├─ site.ts               Title, meta, nav links, social links, contact endpoint
+│  ├─ projects.ts           Project cards
+│  ├─ documents.ts          Document cards
+│  └─ leetcode.ts           LeetCode stats and profile links
+├─ layouts/BaseLayout.astro <html>/<head>, SEO meta tags, fonts, footer
+├─ lib/images.ts            Build-time image helpers
+├─ pages/index.astro        The single page; composes the sections
+└─ styles/global.css        Global styles (animated background)
+```
+
+## How it fits together
+
+- `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
+- Section components are React (`.tsx`) unless they are pure markup (`Hero.astro`, `About.astro`).
+- Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
+
+## Updating content
+
+- **Project:** add an entry to `src/data/projects.ts` and its cover image to `src/assets/images/projects/`.
+- **Document:** put the PDF in `public/documents/` and add an entry to `src/data/documents.ts`.
+- **LeetCode stats:** edit `leetcodeStats` in `src/data/leetcode.ts`.
+- **LeetCode reel screenshot:** add the next numbered file (e.g. `18.png`) to `src/assets/images/leetcode/`, then convert it. It's picked up automatically, in numeric order.
+- **Nav, social links, title, meta:** `src/data/site.ts`.
+
+## Images
+
+- **Screenshots** (project covers, LeetCode reel) are stored as **lossless WebP**. They are pixel-identical to the original PNGs and much smaller, and they are served as-is. Convert new screenshots before adding them:
+
+  ```sh
+  bun run images:webp src/assets/images/projects/my-project.png
+  ```
+
+  The script replaces each file with a `.webp` next to it, and refuses to change anything if the result is not pixel-identical.
+
+- **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`.
+- **SVGs** pass through unchanged.
+
+## Deployment
+
+The production URL (`https://ronakhingonia.vercel.app`) is set as `site` in `astro.config.mjs` and is used to build absolute links such as the `og:image` URL. Update it if the domain changes.
+
+Vercel builds the site with the settings in `vercel.json`: `bun install --frozen-lockfile`, then `bun run build`, serving `dist/`. Commit `bun.lock` whenever dependencies change.
