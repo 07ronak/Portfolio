@@ -2,19 +2,25 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/layout/Header";
 import WelcomeMessage from "../components/layout/WelcomeMessage";
-import About from "../components/sections/About.astro";
+import About from "../components/sections/About";
 import Contact from "../components/sections/Contact";
 import Documents from "../components/sections/Documents";
-import Hero from "../components/sections/Hero.astro";
+import Hero from "../components/sections/Hero";
 import LeetCode from "../components/sections/LeetCode";
 import Projects from "../components/sections/Projects";
+import { getAbout } from "../data/about";
 import { documents } from "../data/documents";
+import { getHero } from "../data/hero";
 import { leetcodeLinks, leetcodeStats, reelImages } from "../data/leetcode";
 import { getProjects } from "../data/projects";
 import { navLinks, site } from "../data/site";
 
 // Image URLs are resolved at build time; the React sections receive plain data.
-const projects = await getProjects();
+const [hero, about, projects] = await Promise.all([
+  getHero(),
+  getAbout(),
+  getProjects(),
+]);
 ---
 
 <BaseLayout>
@@ -22,9 +28,9 @@ const projects = await getProjects();
   <WelcomeMessage client:load message={site.welcomeMessage} />
   <Header client:load links={navLinks} />
   <main class="px-24 max-w-7xl mx-auto w-full max-sm:px-5">
-    <Hero />
-    <About />
     {/* Static React: rendered to HTML at build time, no client-side JS */}
+    <Hero {...hero} />
+    <About {...about} />
     <Documents documents={documents} />
     <LeetCode
       stats={leetcodeStats}

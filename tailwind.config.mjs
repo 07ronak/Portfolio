@@ -22,6 +22,8 @@ export default {
       },
       animation: {
         typing: "typing 4s",
+        // Rotating IIT-GN logo in the About section
+        "spin-slow": "spin 20s linear infinite",
         // Contact form success dialog
         "fade-in": "fade-in 200ms ease-out",
       },

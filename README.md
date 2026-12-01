@@ -36,6 +36,8 @@ src/
 │  └─ ui/                   Reusable pieces (SectionHeading, ProjectCard, DocumentCard)
 ├─ data/                    All site content: edit these to update the site
 │  ├─ site.ts               Title, meta, nav links, social links, contact endpoint
+│  ├─ hero.ts               Name, role, company link, profile photo
+│  ├─ about.ts              About text, tools list, "Now" card, education
 │  ├─ projects.ts           Project cards
 │  ├─ documents.ts          Document cards
 │  └─ leetcode.ts           LeetCode stats and profile links
@@ -48,7 +50,8 @@ src/
 ## How it fits together
 
 - `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
-- Section components are React (`.tsx`) unless they are pure markup (`Hero.astro`, `About.astro`).
+- All components are React (`.tsx`). They can't use Astro's `<Image>`, so images are processed in `src/data/` with the helpers in `src/lib/images.ts` and passed in as URLs.
+- Layout is responsive with Tailwind's breakpoints (`sm:`, `md:`, `lg:`, `xl:`); components carry no custom CSS.
 - Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
 
 ## Light and dark mode
@@ -65,6 +68,8 @@ src/
 - **Document:** put the PDF in `public/documents/` and add an entry to `src/data/documents.ts`.
 - **LeetCode stats:** edit `leetcodeStats` in `src/data/leetcode.ts`.
 - **LeetCode reel screenshot:** add the next numbered file (e.g. `18.png`) to `src/assets/images/leetcode/`, then convert it. It's picked up automatically, in numeric order.
+- **Hero (role, company link, photo):** `src/data/hero.ts`.
+- **About text, tools, "Now" card, education:** `src/data/about.ts`. A tool can have a note and a logo (put logos in `src/assets/images/about/`).
 - **Nav, social links, title, meta:** `src/data/site.ts`.
 
 ## Images
@@ -77,8 +82,8 @@ src/
 
   The script replaces each file with a `.webp` next to it, and refuses to change anything if the result is not pixel-identical.
 
-- **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`.
-- **SVGs** pass through unchanged.
+- **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`. The hero photo is resized to 480px with a 2x version for retina screens.
+- **About logos** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
 
 ## Deployment
 
