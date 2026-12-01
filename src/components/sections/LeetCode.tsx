@@ -1,6 +1,7 @@
-import { CheckCircle, Code, ExternalLink, Github, Trophy } from "lucide-react";
+import { CheckCircle, Code, ExternalLink, Trophy } from "lucide-react";
 import type { LeetCodeLinks, LeetCodeStats } from "../../data/leetcode";
 import type { PageImage } from "../../lib/images";
+import GithubIcon from "../ui/GithubIcon";
 import SectionHeading from "../ui/SectionHeading";
 
 /** Reel speed: seconds each image takes to pass by (higher = slower). */
@@ -79,7 +80,8 @@ const Reel = ({ images }: { images: PageImage[] }) => (
       Some kind words from the LeetCode community 💬
     </p>
 
-    <div className="flex-1 min-h-0 overflow-hidden">
+    {/* With reduced motion the reel stands still and scrolls by hand */}
+    <div className="flex-1 min-h-0 overflow-hidden motion-reduce:overflow-x-auto">
       {/* Images are listed twice so the loop has no visible jump */}
       <div className="reel-track flex w-max h-full">
         {[...images, ...images].map((image, i) => (
@@ -90,7 +92,9 @@ const Reel = ({ images }: { images: PageImage[] }) => (
             height={image.height}
             alt={`LeetCode comment ${(i % images.length) + 1}`}
             decoding="async"
-            className="h-full w-auto mr-3 rounded-md"
+            className={`h-full w-auto mr-3 rounded-md ${
+              i >= images.length ? "motion-reduce:hidden" : ""
+            }`}
           />
         ))}
       </div>
@@ -280,7 +284,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
               rel="noopener noreferrer"
               className="flex items-center justify-center space-x-1 px-6 py-3 bg-gradient-to-r from-gray-900 to-black text-white dark:ring-1 dark:ring-gray-700 rounded-lg transition-all duration-200 hover:to-gray-800 hover:shadow-lg hover:-translate-y-0.5 font-medium"
             >
-              <Github className="w-4 h-4" />
+              <GithubIcon className="w-4 h-4" />
               <span>JavaScript DSA Repository</span>
             </a>
           </div>

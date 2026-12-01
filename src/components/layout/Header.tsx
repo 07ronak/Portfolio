@@ -18,7 +18,7 @@ const Header = ({ links }: { links: NavLink[] }) => {
 
   return (
     <>
-      <header className="flex justify-between items-center px-24 py-12 max-sm:px-5 max-sm:py-10 max-w-7xl w-full mx-auto md:mt-0 -mt-4 -mb-4">
+      <header className="flex justify-between items-center max-w-7xl w-full mx-auto px-24 max-sm:px-5 py-6 sm:py-8 md:pt-12">
         <ThemeToggle />
 
         {/* Desktop Navigation */}
@@ -88,9 +88,6 @@ const Header = ({ links }: { links: NavLink[] }) => {
           </nav>
         </div>
       )}
-
-      {/* Mobile spacing div */}
-      <div className="md:hidden h-[20vh]" />
     </>
   );
 };

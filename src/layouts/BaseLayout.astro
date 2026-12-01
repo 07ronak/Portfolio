@@ -1,5 +1,7 @@
 ---
+import { getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
+import profilePhoto from "../assets/images/profile.jpg";
 import Footer from "../components/layout/Footer";
 import { site } from "../data/site";
 import "../styles/global.css";
@@ -11,14 +13,26 @@ interface Props {
   image?: string;
 }
 
-const {
-  title = site.title,
-  description = site.description,
-  image = site.ogImage,
-} = Astro.props;
+const { title = site.title, description = site.description } = Astro.props;
+
+// Default social preview (WhatsApp, LinkedIn, X, ...): a compressed JPEG of the
+// profile photo. The original is several MB, too large for most link previews.
+const preview = await getImage({
+  src: profilePhoto,
+  width: 1200,
+  format: "jpg",
+  quality: 80,
+});
+const ogImage = Astro.props.image
+  ? { src: Astro.props.image }
+  : {
+      src: preview.src,
+      width: preview.attributes.width,
+      height: preview.attributes.height,
+    };
 
 // Link previews need an absolute URL; `site` is set in astro.config.mjs.
-const imageUrl = new URL(image, Astro.site).href;
+const imageUrl = new URL(ogImage.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -55,11 +69,33 @@ const imageUrl = new URL(image, Astro.site).href;
         document.addEventListener("astro:after-swap", applyTheme);
       })();
     </script>
+    <!-- Welcome splash: shown on the first page load of a browser session only -->
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("welcome-seen")) {
+          document.documentElement.classList.add("welcome-seen");
+        } else {
+          sessionStorage.setItem("welcome-seen", "1");
+        }
+      } catch {
+        // Storage unavailable (e.g. private mode): show the splash every time
+      }
+    </script>
     <title>{title}</title>
     <meta content={description} name="description" />
     <meta content={title} property="og:title" />
     <meta content={description} property="og:description" />
     <meta content={imageUrl} property="og:image" />
+    {
+      ogImage.width && (
+        <meta content={ogImage.width} property="og:image:width" />
+      )
+    }
+    {
+      ogImage.height && (
+        <meta content={ogImage.height} property="og:image:height" />
+      )
+    }
     <meta content={title} property="twitter:title" />
     <meta content={description} property="twitter:description" />
     <meta content={imageUrl} property="twitter:image" />
@@ -81,13 +117,6 @@ const imageUrl = new URL(image, Astro.site).href;
     <link
       href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
     />
   </head>
   <body>

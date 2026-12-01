@@ -2,8 +2,6 @@
 export const site = {
   title: "Ronak Hingonia",
   description: "Full Stack Developer",
-  /** Social preview image, served from public/ so its URL never changes. */
-  ogImage: "/z11.jpg",
   author: "Ronak Hingonia",
   copyrightYear: 2026,
   welcomeMessage: "159 million million million, was it?",

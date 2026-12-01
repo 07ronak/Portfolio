@@ -11,12 +11,12 @@ const Footer = ({ author, year }: FooterProps) => (
       <p className="text-lg font-semibold flex justify-center items-center gap-2">
         Made with
         <span className="flex items-center gap-1 font-bold text-rose-500">
-          <Heart className="w-5 h-5 animate-pulse" />
+          <Heart className="w-5 h-5 animate-pulse motion-reduce:animate-none" />
           Love
         </span>
         and
         <span className="flex items-center gap-1 font-bold text-[#794028] dark:text-[#d0956f]">
-          <Coffee className="w-5 h-5 animate-bounce" />
+          <Coffee className="w-5 h-5 animate-bounce motion-reduce:animate-none" />
           Coffee
         </span>
       </p>

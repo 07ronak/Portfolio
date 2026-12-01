@@ -20,7 +20,7 @@ The scripts call Astro through `bun x astro` rather than the `node_modules/.bin`
 ```text
 public/                     Served as-is at the site root
 ├─ documents/               PDFs linked from the site (CV, notes)
-├─ z11.jpg                  Social preview image (og:image)
+├─ z11.jpg                  Original profile photo (no longer used by the site)
 └─ favicons, site.webmanifest
 scripts/
 └─ to-webp.ts               Lossless WebP converter (`bun run images:webp`)
@@ -54,6 +54,11 @@ src/
 - Layout is responsive with Tailwind's breakpoints (`sm:`, `md:`, `lg:`, `xl:`); components carry no custom CSS.
 - Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
 
+## Welcome splash and motion
+
+- **Welcome splash:** shown on the first page load of a browser session only. A small inline script in `BaseLayout.astro` remembers it in `sessionStorage` and hides it on later loads before the page renders.
+- **Reduced motion:** visitors who turn on "reduce motion" on their device get a still background, no typing, spinning, pulsing or bouncing animations, an instant theme switch, and a LeetCode reel they scroll by hand. When adding an animation, add `motion-reduce:animate-none` (or a `prefers-reduced-motion` rule) next to it.
+
 ## Light and dark mode
 
 - **Tailwind:** uses the `selector` dark-mode strategy. `dark:` utilities apply while `<html>` has the `dark` class.
@@ -82,6 +87,7 @@ src/
 
   The script replaces each file with a `.webp` next to it, and refuses to change anything if the result is not pixel-identical.
 
+- **Social preview** (`og:image`, used by WhatsApp, LinkedIn, X, ...): generated at build time in `BaseLayout.astro` as a 1200px JPEG (about 65 KB) of the hero photo. Pages can pass their own with the layout's `image` prop.
 - **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`. The hero photo is resized to 480px with a 2x version for retina screens.
 - **About logos** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
 

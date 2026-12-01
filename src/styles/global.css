@@ -20,8 +20,11 @@
   --bg-glow-4: hsla(197, 87%, 8%, 1); /* cyan, also the welcome splash */
 }
 
-html {
-  scroll-behavior: smooth;
+/* Smooth scrolling to #sections, unless the visitor prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -37,6 +40,13 @@ body {
   background-size: 500% 500%;
   animation: gradient 9s ease infinite;
   height: 3000px;
+}
+
+/* Reduced motion: keep the gradient, but hold it still */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
 }
 
 /* Default text color for elements without an explicit color */

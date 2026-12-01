@@ -89,7 +89,7 @@ const About = ({
           <p className="text-gray-600 dark:text-gray-400">{now.title}</p>
           {/* Pulsing "live" dot */}
           <div className="relative inline-flex">
-            <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75"></span>
+            <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
           </div>
         </div>
@@ -138,7 +138,7 @@ const About = ({
           <Logo
             image={entry.logo.image}
             alt={entry.logo.alt}
-            className="w-48 object-cover animate-spin-slow will-change-transform"
+            className="w-48 object-cover animate-spin-slow motion-reduce:animate-none will-change-transform"
           />
         </div>
       </div>

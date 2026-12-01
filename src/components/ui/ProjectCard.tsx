@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import GithubIcon from "./GithubIcon";
 import type {
   Project,
   ProjectAction,
@@ -96,9 +97,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <a
             href={project.repository}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} on GitHub`}
             className="dark:text-gray-100"
           >
-            <i className="fa-brands fa-github text-3xl"></i>
+            <GithubIcon className="w-[29px] h-9" />
           </a>
           {project.actionsClassName ? (
             <div className={project.actionsClassName}>{actions}</div>
