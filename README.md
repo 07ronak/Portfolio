@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Ronak Hingonia, built with [Astro](https://astro.build), React and Tailwind CSS, using [Bun](https://bun.sh) as the package manager and runtime. The site is fully static and deploys to Vercel.
+Personal portfolio of Ronak Hingonia, built with [Astro](https://astro.build), React-style components running on [Preact](https://preactjs.com), and Tailwind CSS, using [Bun](https://bun.sh) as the package manager and runtime. The site is fully static and deploys to Vercel.
 
 ## Commands
 
@@ -10,7 +10,7 @@ Personal portfolio of Ronak Hingonia, built with [Astro](https://astro.build), R
 | `bun run dev`                 | Start the dev server at `http://localhost:4321`       |
 | `bun run build`               | Build the static site into `dist/`                    |
 | `bun run preview`             | Serve the production build locally                    |
-| `bun run check`               | Type-check Astro, TypeScript and React files          |
+| `bun run check`               | Type-check Astro, TypeScript and `.tsx` components    |
 | `bun run images:webp <files>` | Convert screenshots to lossless WebP (see **Images**) |
 
 The project runs entirely on Bun; Node.js is not needed. The scripts call Astro through `bun x --bun astro`:
@@ -60,10 +60,11 @@ src/
 ## How it fits together
 
 - `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
-- All components are React (`.tsx`). They can't use Astro's `<Image>`, so images are processed in `src/data/` with the helpers in `src/lib/images.ts` and passed in as URLs.
+- Components are written as React components (`.tsx`, importing from `"react"`), but in the browser they run on **Preact**, a much smaller library that runs the same code. `preact({ compat: true })` in `astro.config.mjs` swaps it in, and the `paths` in `tsconfig.json` give TypeScript the matching types. This cut the site's JavaScript from 56.7 KB to 23 KB (gzipped). Most React libraries work unchanged; check a new one in the browser before relying on it.
+- Components can't use Astro's `<Image>`, so images are processed in `src/data/` with the helpers in `src/lib/images.ts` and passed in as URLs.
 - Layout is responsive with Tailwind's breakpoints (`sm:`, `md:`, `lg:`, `xl:`); components carry no custom CSS.
 - **Tailwind CSS v4** runs as a Vite plugin (`@tailwindcss/vite`, in `astro.config.mjs`). There is no `tailwind.config` file: the setup, custom fonts and animations (`@theme`) and the dark-mode variant all live at the top of `src/styles/global.css`. Its base layer also keeps three Tailwind v3 defaults: gray-200 borders, gray-400 placeholders and the hand cursor on buttons. Page-wide element styles go inside `@layer base`, so utility classes can still override them.
-- Only components that need interactivity ship JavaScript (`client:load`): `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections and the welcome splash, is rendered to plain HTML at build time.
+- Only components that need interactivity ship JavaScript (`client:load`): `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the other sections and the welcome splash, is rendered to plain HTML at build time.
 - Astro's `<ClientRouter />` (in `BaseLayout.astro`) makes links between your own pages swap in smoothly instead of reloading. It replaces the `<html>` classes on each swap, so scripts that set classes there re-apply them on the `astro:after-swap` event (see the theme and splash scripts).
 - The footer year is set at build time, and a one-line script in `BaseLayout.astro` updates it to the current year in the browser, so it never goes stale between deploys.
 

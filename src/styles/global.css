@@ -99,8 +99,11 @@
 
   body {
     background-color: var(--bg-base);
-    background-image:
-      radial-gradient(at 81% 65%, var(--bg-glow-1) 0px, transparent 50%),
+    background-image: radial-gradient(
+        at 81% 65%,
+        var(--bg-glow-1) 0px,
+        transparent 50%
+      ),
       radial-gradient(at 95% 99%, var(--bg-glow-2) 0px, transparent 50%),
       radial-gradient(at 48% 26%, var(--bg-glow-3) 0px, transparent 50%),
       radial-gradient(at 75% 26%, var(--bg-glow-4) 0px, transparent 50%);
@@ -118,7 +121,7 @@
 
   /* Default text color for elements without an explicit color */
   .dark body {
-    color: #e5e7eb; /* Tailwind gray-200 */
+    color: #e7e5e4; /* Tailwind stone-200 */
   }
 }
 
