@@ -80,8 +80,7 @@ const Reel = ({ images }: { images: PageImage[] }) => (
       Some kind words from the LeetCode community 💬
     </p>
 
-    {/* With reduced motion the reel stands still and scrolls by hand */}
-    <div className="flex-1 min-h-0 overflow-hidden motion-reduce:overflow-x-auto">
+    <div className="flex-1 min-h-0 overflow-hidden">
       {/* Images are listed twice so the loop has no visible jump */}
       <div className="reel-track flex w-max h-full">
         {[...images, ...images].map((image, i) => (
@@ -92,9 +91,7 @@ const Reel = ({ images }: { images: PageImage[] }) => (
             height={image.height}
             alt={`LeetCode comment ${(i % images.length) + 1}`}
             decoding="async"
-            className={`h-full w-auto mr-3 rounded-md ${
-              i >= images.length ? "motion-reduce:hidden" : ""
-            }`}
+            className="h-full w-auto mr-3 rounded-md"
           />
         ))}
       </div>

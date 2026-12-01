@@ -1,9 +1,15 @@
 /** Site-wide metadata and settings. */
 export const site = {
-  title: "Ronak Hingonia",
-  description: "Full Stack Developer",
+  /** Shown in search results and browser tabs. */
+  title: "Ronak Hingonia | Software Engineer",
+  /** Search result snippet; keep it under ~155 characters. */
+  description:
+    "Software engineer from Jaipur, India (IIT Gandhinagar). Full-stack projects in TypeScript, React, Next.js, Node.js and Google Cloud, plus notes and my CV.",
   author: "Ronak Hingonia",
-  copyrightYear: 2026,
+  jobTitle: "Software Engineer",
+  location: { city: "Jaipur", country: "IN" },
+  /** X (Twitter) username, for link previews shared there. */
+  twitterHandle: "@07ronak1",
   welcomeMessage: "159 million million million, was it?",
   /** Formspree endpoint the contact form posts to. */
   contactFormEndpoint: "https://formspree.io/f/mldrnzby",

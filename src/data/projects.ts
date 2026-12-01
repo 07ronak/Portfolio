@@ -195,7 +195,7 @@ const projects: ProjectSource[] = [
     tags: [
       { label: "Astro", className: "bg-[#F4911E] text-gray-700" },
       { label: "tailwind", className: "bg-blue-300 text-gray-700" },
-      { label: "javascript", className: "bg-yellow-300 text-gray-700" },
+      { label: "TypeScript", className: "bg-blue-700 text-white" },
       { label: "Search Engine Optimization", className: "bg-black text-white" },
     ],
   },
@@ -218,7 +218,7 @@ const projects: ProjectSource[] = [
       },
     ],
     tags: [
-      { label: "Expessjs", className: "bg-gray-200 text-gray-700" },
+      { label: "Express.js", className: "bg-gray-200 text-gray-700" },
       { label: "EJS", className: "bg-lime-300 text-gray-700" },
       { label: "MongoDB", className: "bg-green-300 text-gray-700" },
       { label: "javascript", className: "bg-yellow-300 text-gray-700" },

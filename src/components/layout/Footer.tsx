@@ -2,6 +2,7 @@ import { Coffee, Heart } from "lucide-react";
 
 interface FooterProps {
   author: string;
+  /** Copyright year at build time; a script in BaseLayout.astro keeps it current. */
   year: number;
 }
 
@@ -22,7 +23,7 @@ const Footer = ({ author, year }: FooterProps) => (
       </p>
 
       <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
-        {`© ${year} ${author}. All rights reserved.`}
+        © <span data-current-year>{year}</span> {author}. All rights reserved.
       </p>
     </div>
   </footer>

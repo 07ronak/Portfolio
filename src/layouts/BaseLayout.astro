@@ -1,44 +1,40 @@
 ---
-import { getImage } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
-import profilePhoto from "../assets/images/profile.jpg";
 import Footer from "../components/layout/Footer";
 import { site } from "../data/site";
+import { getSocialImage, type SocialImage } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
-  /** Social preview image: a path under public/ or a full URL. */
-  image?: string;
+  /** Link-preview image; defaults to a compressed profile photo. */
+  image?: SocialImage;
+  /** Keep this page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
+  /** Extra classes for <body>, e.g. `h-auto` for short pages. */
+  bodyClass?: string;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  image = await getSocialImage(),
+  noindex = false,
+  bodyClass,
+} = Astro.props;
 
-// Default social preview (WhatsApp, LinkedIn, X, ...): a compressed JPEG of the
-// profile photo. The original is several MB, too large for most link previews.
-const preview = await getImage({
-  src: profilePhoto,
-  width: 1200,
-  format: "jpg",
-  quality: 80,
-});
-const ogImage = Astro.props.image
-  ? { src: Astro.props.image }
-  : {
-      src: preview.src,
-      width: preview.attributes.width,
-      height: preview.attributes.height,
-    };
-
-// Link previews need an absolute URL; `site` is set in astro.config.mjs.
-const imageUrl = new URL(ogImage.src, Astro.site).href;
+// Search engines and link previews need absolute URLs; `site` is set in
+// astro.config.mjs.
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image.src, Astro.site).href;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--
       Theme: applied before the page renders so it never flashes the wrong
       colors. A choice saved by the header toggle wins; otherwise the device
@@ -71,38 +67,64 @@ const imageUrl = new URL(ogImage.src, Astro.site).href;
     </script>
     <!-- Welcome splash: shown on the first page load of a browser session only -->
     <script is:inline>
-      try {
-        if (sessionStorage.getItem("welcome-seen")) {
+      (() => {
+        const markSeen = () =>
           document.documentElement.classList.add("welcome-seen");
-        } else {
-          sessionStorage.setItem("welcome-seen", "1");
+        try {
+          if (sessionStorage.getItem("welcome-seen")) markSeen();
+          else sessionStorage.setItem("welcome-seen", "1");
+        } catch {
+          // Storage unavailable (e.g. private mode): show it on full page loads
         }
-      } catch {
-        // Storage unavailable (e.g. private mode): show the splash every time
-      }
+        // Navigating within the site (Astro's <ClientRouter />) replaces the
+        // <html> classes; by then the visitor has seen the splash
+        document.addEventListener("astro:after-swap", markSeen);
+      })();
     </script>
+
+    <!-- Search engines -->
     <title>{title}</title>
-    <meta content={description} name="description" />
-    <meta content={title} property="og:title" />
-    <meta content={description} property="og:description" />
-    <meta content={imageUrl} property="og:image" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
     {
-      ogImage.width && (
-        <meta content={ogImage.width} property="og:image:width" />
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonicalUrl} />
       )
     }
-    {
-      ogImage.height && (
-        <meta content={ogImage.height} property="og:image:height" />
-      )
-    }
-    <meta content={title} property="twitter:title" />
-    <meta content={description} property="twitter:description" />
-    <meta content={imageUrl} property="twitter:image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Link previews (Open Graph: WhatsApp, LinkedIn, Facebook, ...) -->
     <meta property="og:type" content="website" />
-    <meta content="summary_large_image" name="twitter:card" />
+    <meta property="og:site_name" content={site.author} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={image.alt} />
+    {image.type && <meta property="og:image:type" content={image.type} />}
+    {
+      image.width && (
+        <meta property="og:image:width" content={String(image.width)} />
+      )
+    }
+    {
+      image.height && (
+        <meta property="og:image:height" content={String(image.height)} />
+      )
+    }
+
+    <!-- Link previews on X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.twitterHandle} />
+    <meta name="twitter:creator" content={site.twitterHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
+
     <ClientRouter />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -118,9 +140,17 @@ const imageUrl = new URL(ogImage.src, Astro.site).href;
       href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Page-specific additions, e.g. structured data -->
+    <slot name="head" />
   </head>
-  <body>
+  <body class={bodyClass}>
     <slot />
-    <Footer author={site.author} year={site.copyrightYear} />
+    <Footer author={site.author} year={new Date().getFullYear()} />
+    <!-- The footer year is set at build time; this keeps it current between deploys -->
+    <script is:inline>
+      document
+        .querySelectorAll("[data-current-year]")
+        .forEach((el) => (el.textContent = new Date().getFullYear()));
+    </script>
   </body>
 </html>

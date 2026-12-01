@@ -19,6 +19,10 @@ export default {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
+        // Ends hidden, so the faded element stops catching clicks
+        "welcome-out": {
+          "100%": { opacity: "0", visibility: "hidden" },
+        },
       },
       animation: {
         typing: "typing 4s",
@@ -26,6 +30,8 @@ export default {
         "spin-slow": "spin 20s linear infinite",
         // Contact form success dialog
         "fade-in": "fade-in 200ms ease-out",
+        // Welcome splash fade-out (its delay is set in WelcomeMessage.tsx)
+        "welcome-out": "welcome-out 500ms ease forwards",
       },
     },
   },

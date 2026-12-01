@@ -41,9 +41,14 @@ src/
 │  ├─ projects.ts           Project cards
 │  ├─ documents.ts          Document cards
 │  └─ leetcode.ts           LeetCode stats and profile links
-├─ layouts/BaseLayout.astro <html>/<head>, SEO meta tags, fonts, footer
-├─ lib/images.ts            Build-time image helpers
-├─ pages/index.astro        The single page; composes the sections
+├─ layouts/BaseLayout.astro <html>/<head>, SEO and link-preview tags, fonts, footer
+├─ lib/
+│  ├─ images.ts             Build-time image helpers
+│  └─ seo.ts                Link-preview image and structured data (JSON-LD)
+├─ pages/
+│  ├─ index.astro           The home page; composes the sections
+│  ├─ 404.astro             "Page not found" (not indexed)
+│  └─ robots.txt.ts         Generates /robots.txt
 └─ styles/global.css        Global styles (animated background)
 ```
 
@@ -52,12 +57,23 @@ src/
 - `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
 - All components are React (`.tsx`). They can't use Astro's `<Image>`, so images are processed in `src/data/` with the helpers in `src/lib/images.ts` and passed in as URLs.
 - Layout is responsive with Tailwind's breakpoints (`sm:`, `md:`, `lg:`, `xl:`); components carry no custom CSS.
-- Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
+- Only components that need interactivity ship JavaScript (`client:load`): `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections and the welcome splash, is rendered to plain HTML at build time.
+- Astro's `<ClientRouter />` (in `BaseLayout.astro`) makes links between your own pages swap in smoothly instead of reloading. It replaces the `<html>` classes on each swap, so scripts that set classes there re-apply them on the `astro:after-swap` event (see the theme and splash scripts).
+- The footer year is set at build time, and a one-line script in `BaseLayout.astro` updates it to the current year in the browser, so it never goes stale between deploys.
 
 ## Welcome splash and motion
 
-- **Welcome splash:** shown on the first page load of a browser session only. A small inline script in `BaseLayout.astro` remembers it in `sessionStorage` and hides it on later loads before the page renders.
-- **Reduced motion:** visitors who turn on "reduce motion" on their device get a still background, no typing, spinning, pulsing or bouncing animations, an instant theme switch, and a LeetCode reel they scroll by hand. When adding an animation, add `motion-reduce:animate-none` (or a `prefers-reduced-motion` rule) next to it.
+- **Welcome splash:** pure CSS, with no JavaScript. The typing effect and the fade-out after 4 seconds are both CSS animations. It's shown on the first page load of a browser session only: a small inline script in `BaseLayout.astro` remembers it in `sessionStorage` and hides it on later loads before the page renders.
+- **Reduced motion:** visitors who turn on "reduce motion" on their device get a still background, no typing, spinning, pulsing or bouncing animations and an instant theme switch. The LeetCode reel keeps scrolling on purpose (it pauses on hover). When adding an animation, add `motion-reduce:animate-none` (or a `prefers-reduced-motion` rule) next to it.
+
+## SEO
+
+- **Title and description:** `title` and `description` in `src/data/site.ts` (keep the description under about 155 characters). Every page gets a canonical URL, and pages can override the title, description and preview image through `BaseLayout` props.
+- **Link previews:** Open Graph and X (Twitter) tags with a compressed preview image (see **Images**).
+- **Structured data:** the home page describes you to search engines as a Person (name, photo, role, location, education, skills and profiles) on a ProfilePage. It's built in `src/lib/seo.ts` from `site.ts`, `about.ts` and `leetcode.ts`. Its skills list (`KNOWS_ABOUT`) is separate from the About section, so update both. Check changes with [Google's Rich Results Test](https://search.google.com/test/rich-results).
+- **Sitemap and robots.txt:** `@astrojs/sitemap` generates `/sitemap-index.xml` with every page except the 404, and `/robots.txt` points crawlers to it. New pages are added automatically.
+- **404 page:** shown for any unknown URL, marked `noindex` so it never appears in search results.
+- **After deploying:** submit `https://ronakhingonia.vercel.app/sitemap-index.xml` once in [Google Search Console](https://search.google.com/search-console). It speeds up indexing and shows how the site appears in search.
 
 ## Light and dark mode
 
@@ -87,12 +103,12 @@ src/
 
   The script replaces each file with a `.webp` next to it, and refuses to change anything if the result is not pixel-identical.
 
-- **Social preview** (`og:image`, used by WhatsApp, LinkedIn, X, ...): generated at build time in `BaseLayout.astro` as a 1200px JPEG (about 65 KB) of the hero photo. Pages can pass their own with the layout's `image` prop.
+- **Social preview** (`og:image`, used by WhatsApp, LinkedIn, X, ...): generated at build time (`src/lib/seo.ts`) as a 1200px JPEG (about 65 KB) of the hero photo. Pages can pass their own with the layout's `image` prop.
 - **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`. The hero photo is resized to 480px with a 2x version for retina screens.
 - **About logos** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
 
 ## Deployment
 
-The production URL (`https://ronakhingonia.vercel.app`) is set as `site` in `astro.config.mjs` and is used to build absolute links such as the `og:image` URL. Update it if the domain changes.
+The production URL (`https://ronakhingonia.vercel.app`) is set as `site` in `astro.config.mjs` and is used to build absolute links: the canonical URL, `og:image`, the sitemap and `robots.txt`. Update it if the domain changes.
 
 Vercel builds the site with the settings in `vercel.json`: `bun install --frozen-lockfile`, then `bun run build`, serving `dist/`. Commit `bun.lock` whenever dependencies change.

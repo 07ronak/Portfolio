@@ -1,0 +1,15 @@
+---
+// Served by Vercel for any URL that doesn't exist; kept out of search results
+import NotFound from "../components/sections/NotFound";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+{/* h-auto: the page is short, so drop the fixed body height from global.css */}
+<BaseLayout
+  title={`Page not found | ${site.author}`}
+  noindex
+  bodyClass="h-auto"
+>
+  <NotFound />
+</BaseLayout>
