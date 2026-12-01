@@ -61,7 +61,7 @@ const Hero = ({
             alt={photoAlt}
             loading="eager"
             decoding="async"
-            className="w-full max-w-[30rem] h-auto object-cover object-center [clip-path:circle()] md:relative md:left-[5.7rem]"
+            className="w-full max-w-120 h-auto object-cover object-center [clip-path:circle()] md:relative md:left-[5.7rem]"
           />
         </div>
       </div>

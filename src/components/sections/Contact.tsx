@@ -43,8 +43,8 @@ const Contact = ({ endpoint }: ContactProps) => {
     <div className=" flex items-center justify-center" id="contact">
       {/* Success Dialog */}
       {isSubmitted && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 transition-all">
-          <div className="bg-gradient-to-br from-white via-gray-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-950 rounded-lg p-10 max-w-md w-full mx-4 shadow-2xl border border-blue-100 dark:border-blue-900 relative animate-fade-in">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 transition-all">
+          <div className="bg-linear-to-br from-white via-gray-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-950 rounded-lg p-10 max-w-md w-full mx-4 shadow-2xl border border-blue-100 dark:border-blue-900 relative animate-fade-in">
             <button
               onClick={() => setIsSubmitted(false)}
               className="absolute top-6 right-6 text-gray-400 hover:text-blue-500 transition-colors"
@@ -89,19 +89,19 @@ const Contact = ({ endpoint }: ContactProps) => {
 
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-blue-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-3 h-3 bg-blue-500 rounded-full shrink-0"></div>
                   <span className="text-gray-700 dark:text-gray-300">
                     Open to new opportunities
                   </span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-3 h-3 bg-green-500 rounded-full shrink-0"></div>
                   <span className="text-gray-700 dark:text-gray-300">
                     Available for freelance work
                   </span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-purple-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-3 h-3 bg-purple-500 rounded-full shrink-0"></div>
                   <span className="text-gray-700 dark:text-gray-300">
                     Always learning something new
                   </span>

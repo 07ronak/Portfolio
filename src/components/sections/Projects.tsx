@@ -14,7 +14,7 @@ const Projects = ({ projects }: { projects: Project[] }) => (
 
     {/* Bottom HR */}
     <div className="flex items-center justify-center mt-6 w-full">
-      <hr className="flex-grow border-gray-300" />
+      <hr className="grow border-gray-300" />
     </div>
   </div>
 );

@@ -12,26 +12,26 @@ const actionStyles: Record<
 > = {
   demo: {
     className:
-      "ml-2 text-sm text-gray-500 dark:text-gray-400 border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 border border-gray-400 dark:border-gray-600 px-2 py-1 rounded-sm flex items-center gap-1",
     iconSize: 16,
   },
   resource: {
     className:
-      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded-sm flex items-center gap-1",
     iconSize: 16,
   },
   compact: {
     className:
-      "text-xs text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
+      "text-xs text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded-sm flex items-center gap-1",
     iconSize: 12,
   },
   note: {
     className:
-      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded-sm",
   },
   current: {
     className:
-      "ml-2 text-sm text-green-600 dark:text-green-400 italic border border-green-600 dark:border-green-400 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-green-600 dark:text-green-400 italic border border-green-600 dark:border-green-400 px-2 py-1 rounded-sm flex items-center gap-1",
     iconSize: 16,
   },
 };
@@ -77,7 +77,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   );
 
   return (
-    <div className="rounded overflow-hidden shadow-lg dark:bg-gray-900/60 dark:ring-1 dark:ring-white/10">
+    <div className="rounded-sm overflow-hidden shadow-lg dark:bg-gray-900/60 dark:ring-1 dark:ring-white/10">
       {project.imageHref ? (
         <a href={project.imageHref} target="_blank">
           {cover}

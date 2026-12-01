@@ -14,10 +14,10 @@ const DocumentCard = ({ document }: { document: DocumentItem }) => {
   const url = `/documents/${filename}`;
 
   return (
-    <div className="border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md dark:shadow-black/40 transition-all duration-300 overflow-hidden group">
+    <div className="border border-gray-300 dark:border-gray-700 rounded-lg shadow-xs hover:shadow-md dark:shadow-black/40 transition-all duration-300 overflow-hidden group">
       {/* Header with gradient */}
       <div
-        className={`bg-gradient-to-r ${gradient} p-4 text-white relative overflow-hidden`}
+        className={`bg-linear-to-r ${gradient} p-4 text-white relative overflow-hidden`}
       >
         <div className="absolute inset-0 bg-black opacity-10"></div>
         <div className="relative z-10 flex items-center justify-between">

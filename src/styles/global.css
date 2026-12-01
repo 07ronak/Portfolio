@@ -1,3 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-kalam: "Kalam", cursive;
+
+  --animate-typing: typing 4s;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-welcome-out: welcome-out 500ms ease forwards;
+
+  @keyframes typing {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes welcome-out {
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 made placeholders lighter and buttons show the arrow cursor;
+     keep the v3 look */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 /*
  * Background palette. Light and dark share the same gradient layout and
  * animation; only the colors change. Dark mode uses the same hues as light,
@@ -20,38 +85,41 @@
   --bg-glow-4: hsla(197, 87%, 8%, 1); /* cyan, also the welcome splash */
 }
 
-/* Smooth scrolling to #sections, unless the visitor prefers reduced motion */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+/*
+ * Page-wide element styles. They live in Tailwind's base layer so utility
+ * classes still override them (e.g. `h-auto` on the 404 page's <body>).
+ */
+@layer base {
+  /* Smooth scrolling to #sections, unless the visitor prefers reduced motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
-}
 
-body {
-  background-color: var(--bg-base);
-  background-image: radial-gradient(
-      at 81% 65%,
-      var(--bg-glow-1) 0px,
-      transparent 50%
-    ),
-    radial-gradient(at 95% 99%, var(--bg-glow-2) 0px, transparent 50%),
-    radial-gradient(at 48% 26%, var(--bg-glow-3) 0px, transparent 50%),
-    radial-gradient(at 75% 26%, var(--bg-glow-4) 0px, transparent 50%);
-  background-size: 500% 500%;
-  animation: gradient 9s ease infinite;
-  height: 3000px;
-}
-
-/* Reduced motion: keep the gradient, but hold it still */
-@media (prefers-reduced-motion: reduce) {
   body {
-    animation: none;
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(at 81% 65%, var(--bg-glow-1) 0px, transparent 50%),
+      radial-gradient(at 95% 99%, var(--bg-glow-2) 0px, transparent 50%),
+      radial-gradient(at 48% 26%, var(--bg-glow-3) 0px, transparent 50%),
+      radial-gradient(at 75% 26%, var(--bg-glow-4) 0px, transparent 50%);
+    background-size: 500% 500%;
+    animation: gradient 9s ease infinite;
+    height: 3000px;
   }
-}
 
-/* Default text color for elements without an explicit color */
-.dark body {
-  color: #e5e7eb; /* Tailwind gray-200 */
+  /* Reduced motion: keep the gradient, but hold it still */
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      animation: none;
+    }
+  }
+
+  /* Default text color for elements without an explicit color */
+  .dark body {
+    color: #e5e7eb; /* Tailwind gray-200 */
+  }
 }
 
 @keyframes gradient {

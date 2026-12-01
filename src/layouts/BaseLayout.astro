@@ -86,13 +86,11 @@ const imageUrl = new URL(image.src, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
-    {
-      noindex ? (
-        <meta name="robots" content="noindex" />
-      ) : (
-        <link rel="canonical" href={canonicalUrl} />
-      )
-    }
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Link previews (Open Graph: WhatsApp, LinkedIn, Facebook, ...) -->
@@ -104,16 +102,12 @@ const imageUrl = new URL(image.src, Astro.site).href;
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={image.alt} />
     {image.type && <meta property="og:image:type" content={image.type} />}
-    {
-      image.width && (
-        <meta property="og:image:width" content={String(image.width)} />
-      )
-    }
-    {
-      image.height && (
-        <meta property="og:image:height" content={String(image.height)} />
-      )
-    }
+    {image.width && (
+      <meta property="og:image:width" content={String(image.width)} />
+    )}
+    {image.height && (
+      <meta property="og:image:height" content={String(image.height)} />
+    )}
 
     <!-- Link previews on X (Twitter) -->
     <meta name="twitter:card" content="summary_large_image" />

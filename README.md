@@ -13,7 +13,12 @@ Personal portfolio of Ronak Hingonia, built with [Astro](https://astro.build), R
 | `bun run check`               | Type-check Astro, TypeScript and React files          |
 | `bun run images:webp <files>` | Convert screenshots to lossless WebP (see **Images**) |
 
-The scripts call Astro through `bun x astro` rather than the `node_modules/.bin` launchers. On Windows with Smart App Control enabled, the unsigned `.exe` launchers that Bun generates are blocked, and `bun x` avoids them.
+The project runs entirely on Bun; Node.js is not needed. The scripts call Astro through `bun x --bun astro`:
+
+- `--bun` makes Astro run on Bun even on machines that also have Node.js installed, such as Vercel's build servers.
+- `bun x` is used rather than the `node_modules/.bin` launchers. On Windows with Smart App Control enabled, the unsigned `.exe` launchers that Bun generates are blocked, and `bun x` avoids them.
+
+Run Astro commands through the scripts (or `bun run astro <command>`) so they keep these flags.
 
 ## Project structure
 
@@ -49,7 +54,7 @@ src/
 │  ├─ index.astro           The home page; composes the sections
 │  ├─ 404.astro             "Page not found" (not indexed)
 │  └─ robots.txt.ts         Generates /robots.txt
-└─ styles/global.css        Global styles (animated background)
+└─ styles/global.css        Tailwind setup and theme, global styles (animated background)
 ```
 
 ## How it fits together
@@ -57,6 +62,7 @@ src/
 - `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
 - All components are React (`.tsx`). They can't use Astro's `<Image>`, so images are processed in `src/data/` with the helpers in `src/lib/images.ts` and passed in as URLs.
 - Layout is responsive with Tailwind's breakpoints (`sm:`, `md:`, `lg:`, `xl:`); components carry no custom CSS.
+- **Tailwind CSS v4** runs as a Vite plugin (`@tailwindcss/vite`, in `astro.config.mjs`). There is no `tailwind.config` file: the setup, custom fonts and animations (`@theme`) and the dark-mode variant all live at the top of `src/styles/global.css`. Its base layer also keeps three Tailwind v3 defaults: gray-200 borders, gray-400 placeholders and the hand cursor on buttons. Page-wide element styles go inside `@layer base`, so utility classes can still override them.
 - Only components that need interactivity ship JavaScript (`client:load`): `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections and the welcome splash, is rendered to plain HTML at build time.
 - Astro's `<ClientRouter />` (in `BaseLayout.astro`) makes links between your own pages swap in smoothly instead of reloading. It replaces the `<html>` classes on each swap, so scripts that set classes there re-apply them on the `astro:after-swap` event (see the theme and splash scripts).
 - The footer year is set at build time, and a one-line script in `BaseLayout.astro` updates it to the current year in the browser, so it never goes stale between deploys.
@@ -77,7 +83,7 @@ src/
 
 ## Light and dark mode
 
-- **Tailwind:** uses the `selector` dark-mode strategy. `dark:` utilities apply while `<html>` has the `dark` class.
+- **Tailwind:** `dark:` utilities apply while `<html>` has the `dark` class (the `@custom-variant dark` line in `global.css`).
 - **First paint:** an inline script at the top of `<head>` in `BaseLayout.astro` sets that class before the page renders, so there's no flash of the wrong theme. A choice saved in `localStorage` (`theme`) wins. Otherwise it follows the device's light/dark setting, including live changes.
 - **Toggle:** `ThemeToggle.tsx`, at the top-left of the header, switches and saves the theme. The page crossfades using the View Transitions API, older browsers fade colors instead, and visitors who prefer reduced motion get an instant switch.
 - **Background:** colors are CSS variables in `src/styles/global.css` (`--bg-base`, `--bg-glow-1` … `--bg-glow-4`). Both themes share the gradient layout and animation; dark mode uses the same hues, deepened.
@@ -112,3 +118,5 @@ src/
 The production URL (`https://ronakhingonia.vercel.app`) is set as `site` in `astro.config.mjs` and is used to build absolute links: the canonical URL, `og:image`, the sitemap and `robots.txt`. Update it if the domain changes.
 
 Vercel builds the site with the settings in `vercel.json`: `bun install --frozen-lockfile`, then `bun run build`, serving `dist/`. Commit `bun.lock` whenever dependencies change.
+
+The build runs on Bun there too (the `--bun` flag in the scripts), using the Bun version set in `vercel.json` (`bunVersion`). Node.js isn't used.

@@ -84,7 +84,7 @@ const About = ({
         </ul>
       </div>
 
-      <div className="md:w-1/4 h-40 mt-8 p-5 border border-gray-500 rounded-lg shadow-sm">
+      <div className="md:w-1/4 h-40 mt-8 p-5 border border-gray-500 rounded-lg shadow-xs">
         <div className="flex items-center justify-between mb-2">
           <p className="text-gray-600 dark:text-gray-400">{now.title}</p>
           {/* Pulsing "live" dot */}
@@ -117,10 +117,10 @@ const About = ({
     {education.map((entry) => (
       <div
         key={entry.school}
-        className={`flex justify-between w-full min-h-40 mt-8 xl:mt-2 border ${ruleClass} rounded-lg shadow-sm`}
+        className={`flex justify-between w-full min-h-40 mt-8 xl:mt-2 border ${ruleClass} rounded-lg shadow-xs`}
       >
         <div className="p-5">
-          <h3 className="mb-6 text-xl tracking-tight text-black dark:text-white opacity-90">
+          <h3 className="mb-6 text-xl leading-7 tracking-tight text-black dark:text-white opacity-90">
             {entry.school}{" "}
             <span className="text-[10px] text-gray-500 dark:text-gray-400">
               ({entry.years})
@@ -145,11 +145,11 @@ const About = ({
     ))}
 
     <div className="flex items-center justify-center mt-12 w-full">
-      <hr className={`flex-grow ${ruleClass}`} />
+      <hr className={`grow ${ruleClass}`} />
       <p className="text-gray-500 dark:text-gray-400 font-kalam text-center">
         {closing}
       </p>
-      <hr className={`flex-grow ${ruleClass}`} />
+      <hr className={`grow ${ruleClass}`} />
     </div>
   </div>
 );

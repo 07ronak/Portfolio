@@ -21,11 +21,7 @@ import youtubeLogo from "../assets/images/projects/youtube-logo.svg";
  * - `current`: green badge for the site you're looking at
  */
 export type ProjectActionStyle =
-  | "demo"
-  | "resource"
-  | "compact"
-  | "note"
-  | "current";
+  "demo" | "resource" | "compact" | "note" | "current";
 
 export interface ProjectAction {
   label: string;

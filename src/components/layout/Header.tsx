@@ -4,7 +4,7 @@ import type { NavLink } from "../../data/site";
 import ThemeToggle from "../ui/ThemeToggle";
 
 const linkClassName =
-  "text-base leading-normal font-normal text-black dark:text-gray-100 relative transition-all duration-300 after:content-[''] after:block after:w-0 after:h-[1px] after:bg-black dark:after:bg-gray-100 after:transition-all after:duration-300 after:absolute after:left-0 after:bottom-[-2px] hover:after:w-full";
+  "text-base leading-normal font-normal text-black dark:text-gray-100 relative transition-all duration-300 after:content-[''] after:block after:w-0 after:h-px after:bg-black dark:after:bg-gray-100 after:transition-all after:duration-300 after:absolute after:left-0 after:bottom-[-2px] hover:after:w-full";
 
 const newTabProps = (link: NavLink) =>
   link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};

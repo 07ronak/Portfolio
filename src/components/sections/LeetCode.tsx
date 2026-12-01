@@ -118,7 +118,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
   });
 
   const cardClass =
-    "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-5 shadow-sm";
+    "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-5 shadow-xs";
   const titleClass =
     "text-base font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center";
 
@@ -186,7 +186,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
           </div>
 
           {/* Reel takes all remaining height, down to the bottom of the buttons */}
-          <div className="relative w-full flex-1 min-h-[10rem]">
+          <div className="relative w-full flex-1 min-h-40">
             <Reel images={reelImages} />
           </div>
         </div>
@@ -269,7 +269,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
               href={links.profile}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-1 px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg transition-all duration-200 hover:from-orange-600 hover:to-red-600 hover:shadow-lg hover:-translate-y-0.5 font-medium"
+              className="flex items-center justify-center space-x-1 px-6 py-3 bg-linear-to-r from-orange-500 to-red-500 text-white rounded-lg transition-all duration-200 hover:from-orange-600 hover:to-red-600 hover:shadow-lg hover:-translate-y-0.5 font-medium"
             >
               <ExternalLink className="w-4 h-4" />
               <span>View LeetCode Profile</span>
@@ -279,7 +279,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
               href={links.dsaRepository}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-1 px-6 py-3 bg-gradient-to-r from-gray-900 to-black text-white dark:ring-1 dark:ring-gray-700 rounded-lg transition-all duration-200 hover:to-gray-800 hover:shadow-lg hover:-translate-y-0.5 font-medium"
+              className="flex items-center justify-center space-x-1 px-6 py-3 bg-linear-to-r from-gray-900 to-black text-white dark:ring-1 dark:ring-gray-700 rounded-lg transition-all duration-200 hover:to-gray-800 hover:shadow-lg hover:-translate-y-0.5 font-medium"
             >
               <GithubIcon className="w-4 h-4" />
               <span>JavaScript DSA Repository</span>

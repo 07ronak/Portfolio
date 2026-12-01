@@ -10,11 +10,11 @@ const SectionHeading = ({
   className = "flex items-center justify-center mt-12 w-full mb-8",
 }: SectionHeadingProps) => (
   <div className={className}>
-    <hr className="flex-grow border-gray-300 dark:border-gray-700" />
+    <hr className="grow border-gray-300 dark:border-gray-700" />
     <h2 className="px-6 text-2xl font-bold tracking-tight text-gray-800 dark:text-gray-100">
       {title}
     </h2>
-    <hr className="flex-grow border-gray-300 dark:border-gray-700" />
+    <hr className="grow border-gray-300 dark:border-gray-700" />
   </div>
 );
 
