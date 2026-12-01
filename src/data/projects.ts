@@ -135,7 +135,8 @@ const projects: ProjectSource[] = [
       "A serverless video sharing platform built on Google Cloud Platform that enables authenticated users to upload videos, automatically processes them to 360p resolution, and allows public streaming without using YouTube APIs directly.",
     image: youtubeLogo,
     imageAlt: "YouTube Clone",
-    imageClassName: "w-full h-auto object-contain",
+    // The logo's dark wordmark needs a light panel in dark mode
+    imageClassName: "w-full h-auto object-contain dark:bg-gray-100",
     imageAspectRatio: "1895/893",
     imageHref: "https://yt-web-client-368875372157.us-central1.run.app/",
     repository: "https://github.com/07ronak/YouTube-clone",

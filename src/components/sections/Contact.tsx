@@ -44,7 +44,7 @@ const Contact = ({ endpoint }: ContactProps) => {
       {/* Success Dialog */}
       {isSubmitted && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 transition-all">
-          <div className="bg-gradient-to-br from-white via-gray-50 to-blue-50 rounded-lg p-10 max-w-md w-full mx-4 shadow-2xl border border-blue-100 relative animate-fade-in">
+          <div className="bg-gradient-to-br from-white via-gray-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-950 rounded-lg p-10 max-w-md w-full mx-4 shadow-2xl border border-blue-100 dark:border-blue-900 relative animate-fade-in">
             <button
               onClick={() => setIsSubmitted(false)}
               className="absolute top-6 right-6 text-gray-400 hover:text-blue-500 transition-colors"
@@ -54,10 +54,10 @@ const Contact = ({ endpoint }: ContactProps) => {
             </button>
             <div className="flex flex-col items-center text-center space-y-6">
               <CheckCircle className="w-20 h-20 text-blue-500 drop-shadow-lg mb-2" />
-              <h3 className="text-2xl font-semibold text-gray-800 mb-1">
+              <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-1">
                 Message Sent Successfully!
               </h3>
-              <p className="text-gray-600 text-md mb-2">
+              <p className="text-gray-600 dark:text-gray-400 text-md mb-2">
                 Thank you for reaching out! I'll get back to you as soon as
                 possible.
               </p>
@@ -71,16 +71,16 @@ const Contact = ({ endpoint }: ContactProps) => {
         {/* Contact Info - Left Side */}
         <div className="space-y-8">
           <div>
-            <h2 className="text-3xl font-bold tracking-normal text-gray-900 mb-8">
+            <h2 className="text-3xl font-bold tracking-normal text-gray-900 dark:text-gray-100 mb-8">
               Contact Me
             </h2>
             <div className="space-y-6">
               <div className="border-l-4 border-blue-500 pl-6">
-                <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center">
                   <Mail className="w-5 h-5 mr-2 text-blue-500" />
                   Get In Touch
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                   Whether you're looking to discuss career opportunities,
                   project collaborations, or have questions about my work, I'm
                   always interested in meaningful professional conversations.
@@ -90,30 +90,30 @@ const Contact = ({ endpoint }: ContactProps) => {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-blue-500 rounded-full flex-shrink-0"></div>
-                  <span className="text-gray-700">
+                  <span className="text-gray-700 dark:text-gray-300">
                     Open to new opportunities
                   </span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0"></div>
-                  <span className="text-gray-700">
+                  <span className="text-gray-700 dark:text-gray-300">
                     Available for freelance work
                   </span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <div className="w-3 h-3 bg-purple-500 rounded-full flex-shrink-0"></div>
-                  <span className="text-gray-700">
+                  <span className="text-gray-700 dark:text-gray-300">
                     Always learning something new
                   </span>
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+              <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-600">
+                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">
                     Time Zone
                   </span>
-                  <span className="text-sm font-semibold text-gray-800">
+                  <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
                     IST (UTC+5:30)
                   </span>
                 </div>
@@ -131,7 +131,7 @@ const Contact = ({ endpoint }: ContactProps) => {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                 >
                   <User className="w-4 h-4 inline mr-1" />
                   Name <span className="text-gray-400 text-xs">(optional)</span>
@@ -140,7 +140,7 @@ const Contact = ({ endpoint }: ContactProps) => {
                   id="name"
                   type="text"
                   name="name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white hover:border-gray-400"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 hover:border-gray-400 dark:hover:border-gray-500"
                   placeholder="Your name"
                 />
               </div>
@@ -149,7 +149,7 @@ const Contact = ({ endpoint }: ContactProps) => {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                 >
                   <Mail className="w-4 h-4 inline mr-1" />
                   Email{" "}
@@ -159,7 +159,7 @@ const Contact = ({ endpoint }: ContactProps) => {
                   id="email"
                   type="email"
                   name="email"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white hover:border-gray-400"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 hover:border-gray-400 dark:hover:border-gray-500"
                   placeholder="your@email.com"
                 />
               </div>
@@ -169,7 +169,7 @@ const Contact = ({ endpoint }: ContactProps) => {
             <div>
               <label
                 htmlFor="subject"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
               >
                 Subject *
               </label>
@@ -178,7 +178,7 @@ const Contact = ({ endpoint }: ContactProps) => {
                 type="text"
                 name="subject"
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white hover:border-gray-400"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 hover:border-gray-400 dark:hover:border-gray-500"
                 placeholder="What's this about?"
               />
             </div>
@@ -187,7 +187,7 @@ const Contact = ({ endpoint }: ContactProps) => {
             <div>
               <label
                 htmlFor="message"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
               >
                 <MessageCircle className="w-4 h-4 inline mr-1" />
                 Message *
@@ -197,7 +197,7 @@ const Contact = ({ endpoint }: ContactProps) => {
                 name="message"
                 required
                 rows={6}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 resize-none bg-white hover:border-gray-400"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 resize-none bg-white dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-500 hover:border-gray-400 dark:hover:border-gray-500"
                 placeholder="Have a question or want to work together? I'd love to hear from you! 💬"
               />
             </div>
@@ -206,11 +206,11 @@ const Contact = ({ endpoint }: ContactProps) => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-gray-900 text-white rounded-lg transition-all duration-200 hover:bg-gray-800 hover:shadow-lg transform hover:-translate-y-0.5 font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+              className="w-full flex items-center justify-center space-x-2 px-6 py-3 bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 rounded-lg transition-all duration-200 hover:bg-gray-800 dark:hover:bg-white hover:shadow-lg transform hover:-translate-y-0.5 font-medium disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-white dark:border-gray-900 border-t-transparent dark:border-t-transparent rounded-full animate-spin"></div>
                   <span>Sending...</span>
                 </>
               ) : (

@@ -49,7 +49,15 @@ src/
 
 - `src/pages/index.astro` loads the content from `src/data/`, prepares image URLs at build time, and passes everything to the section components as props.
 - Section components are React (`.tsx`) unless they are pure markup (`Hero.astro`, `About.astro`).
-- Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
+- Only components that need interactivity ship JavaScript (`client:load`): `WelcomeMessage` (splash timer), `Header` (mobile menu and theme toggle) and `Contact` (form submission to Formspree). Everything else, including the React sections, is rendered to plain HTML at build time.
+
+## Light and dark mode
+
+- **Tailwind:** uses the `selector` dark-mode strategy. `dark:` utilities apply while `<html>` has the `dark` class.
+- **First paint:** an inline script at the top of `<head>` in `BaseLayout.astro` sets that class before the page renders, so there's no flash of the wrong theme. A choice saved in `localStorage` (`theme`) wins. Otherwise it follows the device's light/dark setting, including live changes.
+- **Toggle:** `ThemeToggle.tsx`, at the top-left of the header, switches and saves the theme. The page crossfades using the View Transitions API, older browsers fade colors instead, and visitors who prefer reduced motion get an instant switch.
+- **Background:** colors are CSS variables in `src/styles/global.css` (`--bg-base`, `--bg-glow-1` … `--bg-glow-4`). Both themes share the gradient layout and animation; dark mode uses the same hues, deepened.
+- **Styling new elements:** give every color a `dark:` counterpart, e.g. `text-gray-600 dark:text-gray-400`.
 
 ## Updating content
 

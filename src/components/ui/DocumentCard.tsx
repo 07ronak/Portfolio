@@ -14,7 +14,7 @@ const DocumentCard = ({ document }: { document: DocumentItem }) => {
   const url = `/documents/${filename}`;
 
   return (
-    <div className="border border-gray-300 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group">
+    <div className="border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md dark:shadow-black/40 transition-all duration-300 overflow-hidden group">
       {/* Header with gradient */}
       <div
         className={`bg-gradient-to-r ${gradient} p-4 text-white relative overflow-hidden`}
@@ -31,7 +31,7 @@ const DocumentCard = ({ document }: { document: DocumentItem }) => {
 
       {/* Content */}
       <div className="p-6">
-        <p className="text-gray-600 text-sm leading-relaxed mb-5">
+        <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-5">
           {description}
         </p>
 
@@ -53,7 +53,7 @@ const DocumentCard = ({ document }: { document: DocumentItem }) => {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 px-4 py-2 border border-gray-300 hover:border-gray-400 text-gray-700 rounded-lg transition-colors duration-200 text-sm font-medium group-hover:border-gray-500"
+            className="flex items-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 hover:border-gray-400 text-gray-700 dark:text-gray-300 rounded-lg transition-colors duration-200 text-sm font-medium group-hover:border-gray-500 dark:group-hover:border-gray-400"
           >
             <ExternalLink className="w-4 h-4" />
             <span>View Document</span>
@@ -62,7 +62,7 @@ const DocumentCard = ({ document }: { document: DocumentItem }) => {
           <a
             href={url}
             download={filename}
-            className="flex items-center space-x-2 px-4 py-2 border border-gray-300 hover:border-gray-500 text-gray-700 rounded-lg transition-colors duration-200 text-sm font-medium hover:bg-lime-400"
+            className="flex items-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 hover:border-gray-500 dark:hover:border-gray-400 text-gray-700 dark:text-gray-300 rounded-lg transition-colors duration-200 text-sm font-medium hover:bg-lime-400 dark:hover:text-gray-900"
           >
             <Download className="w-4 h-4" />
             <span>Download</span>

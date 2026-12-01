@@ -23,10 +23,10 @@ const WelcomeMessage = ({ message, duration = 4000 }: WelcomeMessageProps) => {
       style={{ zIndex: 1000 }}
       aria-hidden={!isVisible}
     >
-      <div className="absolute inset-0 bg-[hsla(197,87%,94%,1)]"></div>
+      <div className="absolute inset-0 bg-[var(--bg-glow-4)]"></div>
       <div className="inline-block px-4">
         <span
-          className="relative z-10 inline-block leading-normal font-light animate-typing md:text-3xl text-xl text-black opacity-70 italic overflow-hidden whitespace-nowrap ease-in-out"
+          className="relative z-10 inline-block leading-normal font-light animate-typing md:text-3xl text-xl text-black dark:text-white opacity-70 italic overflow-hidden whitespace-nowrap ease-in-out"
           role="alert"
         >
           {message}

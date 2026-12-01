@@ -16,21 +16,21 @@ const LEVEL_STYLES = [
     name: "Easy",
     color: "#10b981",
     dot: "bg-green-500",
-    text: "text-green-600",
+    text: "text-green-600 dark:text-green-400",
   },
   {
     key: "medium",
     name: "Medium",
     color: "#f59e0b",
     dot: "bg-yellow-500",
-    text: "text-yellow-600",
+    text: "text-yellow-600 dark:text-yellow-400",
   },
   {
     key: "hard",
     name: "Hard",
     color: "#ef4444",
     dot: "bg-red-500",
-    text: "text-red-600",
+    text: "text-red-600 dark:text-red-400",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ const Reel = ({ images }: { images: PageImage[] }) => (
       .reel-track:hover { animation-play-state: paused; }
     `}</style>
 
-    <p className="text-center text-sm font-medium text-gray-500 mb-2">
+    <p className="text-center text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">
       Some kind words from the LeetCode community 💬
     </p>
 
@@ -116,9 +116,10 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
     return level;
   });
 
-  const cardClass = "bg-white border border-gray-200 rounded-lg p-5 shadow-sm";
+  const cardClass =
+    "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-5 shadow-sm";
   const titleClass =
-    "text-base font-semibold text-gray-800 mb-3 flex items-center";
+    "text-base font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center";
 
   return (
     <div className="px-1 mb-24">
@@ -127,7 +128,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
         className="flex items-center mt-12 mb-6"
       />
 
-      <p className="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+      <p className="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
         My journey through algorithmic problem-solving and competitive
         programming challenges 💻
       </p>
@@ -146,6 +147,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
                 fill="none"
                 stroke="#e5e7eb"
                 strokeWidth={10}
+                className="dark:stroke-gray-700"
               />
               {levels.map((l) => (
                 <Arc
@@ -169,9 +171,13 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
             </svg>
 
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="text-3xl font-bold text-gray-800">{solved}</div>
-              <div className="text-sm text-gray-500">/{total}</div>
-              <div className="text-xs text-green-600 font-medium mt-1 flex items-center">
+              <div className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+                {solved}
+              </div>
+              <div className="text-sm text-gray-500 dark:text-gray-400">
+                /{total}
+              </div>
+              <div className="text-xs text-green-600 dark:text-green-400 font-medium mt-1 flex items-center">
                 <CheckCircle className="w-3 h-3 mr-1" />
                 Solved
               </div>
@@ -198,7 +204,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
                 <div key={l.name} className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <div className={`w-2.5 h-2.5 rounded-full ${l.dot}`}></div>
-                    <span className="text-sm font-medium text-gray-700">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {l.name}
                     </span>
                   </div>
@@ -222,27 +228,33 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Acceptance Rate</span>
-                <span className="text-sm font-semibold text-blue-600">
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Acceptance Rate
+                </span>
+                <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
                   {stats.acceptanceRate}%
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Total Submissions</span>
-                <span className="text-sm font-semibold text-gray-700">
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Total Submissions
+                </span>
+                <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                   {stats.submissions}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Problems Solved</span>
-                <span className="text-sm font-semibold text-green-600">
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Problems Solved
+                </span>
+                <span className="text-sm font-semibold text-green-600 dark:text-green-400">
                   {solved}
                 </span>
               </div>
 
-              <div className="pt-2.5 border-t border-gray-100 text-center">
+              <div className="pt-2.5 border-t border-gray-100 dark:border-gray-800 text-center">
                 <span className="text-sm font-semibold text-orange-500">
                   🧢 I have the official LeetCode Cap :)
                 </span>
@@ -266,7 +278,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
               href={links.dsaRepository}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center space-x-1 px-6 py-3 bg-gradient-to-r from-gray-900 to-black text-white rounded-lg transition-all duration-200 hover:to-gray-800 hover:shadow-lg hover:-translate-y-0.5 font-medium"
+              className="flex items-center justify-center space-x-1 px-6 py-3 bg-gradient-to-r from-gray-900 to-black text-white dark:ring-1 dark:ring-gray-700 rounded-lg transition-all duration-200 hover:to-gray-800 hover:shadow-lg hover:-translate-y-0.5 font-medium"
             >
               <Github className="w-4 h-4" />
               <span>JavaScript DSA Repository</span>
@@ -275,7 +287,7 @@ const LeetCode = ({ stats, links, reelImages }: LeetCodeProps) => {
         </div>
       </div>
 
-      <hr className="mt-10 border-gray-300" />
+      <hr className="mt-10 border-gray-300 dark:border-gray-700" />
     </div>
   );
 };

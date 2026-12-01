@@ -11,26 +11,26 @@ const actionStyles: Record<
 > = {
   demo: {
     className:
-      "ml-2 text-sm text-gray-500 border border-gray-400 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
     iconSize: 16,
   },
   resource: {
     className:
-      "ml-2 text-sm text-gray-500 italic border border-gray-400 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
     iconSize: 16,
   },
   compact: {
     className:
-      "text-xs text-gray-500 italic border border-gray-400 px-2 py-1 rounded flex items-center gap-1",
+      "text-xs text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded flex items-center gap-1",
     iconSize: 12,
   },
   note: {
     className:
-      "ml-2 text-sm text-gray-500 italic border border-gray-400 px-2 py-1 rounded",
+      "ml-2 text-sm text-gray-500 dark:text-gray-400 italic border border-gray-400 dark:border-gray-600 px-2 py-1 rounded",
   },
   current: {
     className:
-      "ml-2 text-sm text-green-600 italic border border-green-600 px-2 py-1 rounded flex items-center gap-1",
+      "ml-2 text-sm text-green-600 dark:text-green-400 italic border border-green-600 dark:border-green-400 px-2 py-1 rounded flex items-center gap-1",
     iconSize: 16,
   },
 };
@@ -76,7 +76,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   );
 
   return (
-    <div className="rounded overflow-hidden shadow-lg">
+    <div className="rounded overflow-hidden shadow-lg dark:bg-gray-900/60 dark:ring-1 dark:ring-white/10">
       {project.imageHref ? (
         <a href={project.imageHref} target="_blank">
           {cover}
@@ -85,15 +85,19 @@ const ProjectCard = ({ project }: { project: Project }) => {
         cover
       )}
       <div className="px-6 py-4">
-        <div className="font-bold text-xl mb-2 text-gray-700">
+        <div className="font-bold text-xl mb-2 text-gray-700 dark:text-gray-200">
           {project.title}
         </div>
-        <p className="text-gray-700 text-base mb-6">
+        <p className="text-gray-700 dark:text-gray-300 text-base mb-6">
           {project.lead && <u>{project.lead}</u>}
           {project.description}
         </p>
         <div className="flex items-center justify-between">
-          <a href={project.repository} target="_blank">
+          <a
+            href={project.repository}
+            target="_blank"
+            className="dark:text-gray-100"
+          >
             <i className="fa-brands fa-github text-3xl"></i>
           </a>
           {project.actionsClassName ? (
