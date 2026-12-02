@@ -9,7 +9,7 @@ interface FooterProps {
 const Footer = ({ author, year }: FooterProps) => (
   <footer className="border-t border-gray-300 dark:border-gray-700 text-center py-7 mt-11">
     <div className="container mx-auto px-4">
-      <p className="text-lg font-semibold flex justify-center items-center gap-2">
+      <p className="font-heading text-lg font-semibold flex justify-center items-center gap-2">
         Made with
         <span className="flex items-center gap-1 font-bold text-rose-500">
           <Heart className="w-5 h-5 animate-pulse motion-reduce:animate-none" />

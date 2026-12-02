@@ -23,7 +23,7 @@ const Hero = ({
     >
       <div className="container mx-auto px-8 flex flex-col md:flex-row justify-between items-center">
         <div className="space-y-2 mb-8 md:mb-0">
-          {/* Name in Lora semibold; the role line in the system font, medium */}
+          {/* Name in Lora semibold; the role line in the default font, medium */}
           <h1 className="text-2xl font-medium">
             <span className="font-hero font-semibold">{name},</span> <br />
             {role}{" "}

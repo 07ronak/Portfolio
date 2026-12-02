@@ -26,7 +26,7 @@ export default defineConfig({
       fallbacks: ["sans-serif"],
     },
     {
-      // The hero line, "Ronak Hingonia, Software engineer at ..." (`font-hero`)
+      // The name in the hero, "Ronak Hingonia," (the `font-hero` class)
       provider: fontProviders.google(),
       name: "Lora",
       cssVariable: "--font-lora",

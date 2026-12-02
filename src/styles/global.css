@@ -8,7 +8,7 @@
   --font-heading:
     var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  /* `font-hero`: Lora (set up in astro.config.mjs) for the hero line */
+  /* `font-hero`: Lora (set up in astro.config.mjs) for the name in the hero */
   --font-hero: var(--font-lora), Georgia, serif;
   --font-kalam: "Kalam", cursive;
 
