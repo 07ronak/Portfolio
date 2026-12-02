@@ -200,8 +200,15 @@ const About = ({ greeting, intro, story, groups, education }: AboutContent) => (
           <Logo
             image={entry.logo.image}
             alt={entry.logo.alt}
-            className="w-48 object-cover animate-spin-slow motion-reduce:animate-none will-change-transform"
+            className={`w-48 object-cover animate-spin-slow motion-reduce:animate-none will-change-transform ${entry.logo.darkImage ? "dark:hidden" : ""}`}
           />
+          {entry.logo.darkImage && (
+            <Logo
+              image={entry.logo.darkImage}
+              alt={entry.logo.alt}
+              className="hidden dark:block w-48 object-cover animate-spin-slow motion-reduce:animate-none will-change-transform"
+            />
+          )}
         </div>
       </div>
     ))}

@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import iitgnLogoDark from "../assets/images/about/iitgn-logo.dark.svg";
 import iitgnLogo from "../assets/images/about/iitgn-logo.svg";
 import { optimizedImage, type PageImage } from "../lib/images";
 
@@ -40,8 +41,8 @@ export interface Education<TImage = PageImage> {
   years: string;
   /** One line each, e.g. majors and minors. */
   details: string[];
-  /** Rotating logo on the right of the card. */
-  logo: { image: TImage; alt: string };
+  /** Rotating logo on the right of the card; `darkImage` replaces it in dark mode. */
+  logo: { image: TImage; darkImage?: TImage; alt: string };
 }
 
 export interface AboutContent<TImage = PageImage, TIcon = ToolIcon> {
@@ -149,7 +150,12 @@ const about: AboutContent<ImageMetadata, never> = {
         "Material Science and Engineering (majors)",
         "Computer Science and Engineering (minors)",
       ],
-      logo: { image: iitgnLogo, alt: "IIT-GN Logo" },
+      logo: {
+        image: iitgnLogo,
+        // Same logo with the black text in warm white
+        darkImage: iitgnLogoDark,
+        alt: "IIT-GN Logo",
+      },
     },
   ],
 };
@@ -199,7 +205,11 @@ export async function getAbout(): Promise<AboutContent> {
     education: await Promise.all(
       about.education.map(async ({ logo, ...entry }) => ({
         ...entry,
-        logo: { ...logo, image: await optimizedImage(logo.image) },
+        logo: {
+          ...logo,
+          image: await optimizedImage(logo.image),
+          darkImage: logo.darkImage && (await optimizedImage(logo.darkImage)),
+        },
       })),
     ),
   };
