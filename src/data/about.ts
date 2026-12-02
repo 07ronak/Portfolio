@@ -57,7 +57,7 @@ export interface AboutContent<TImage = PageImage, TIcon = ToolIcon> {
 
 const about: AboutContent<ImageMetadata, never> = {
   greeting: "Hi,",
-  intro: "I'm Ronak, a backend-first software engineer from Jaipur, India.",
+  intro: "I'm Ronak, a **backend-first** software engineer from Jaipur, India.",
   story: [
     "Cut to my LinkedIn About: My habit of asking *why* things work eventually led me to open source.",
     "The more I explored, the more I realized how immensely powerful the open-source community is and how much it has contributed to the world. Today, I am a fan and I love exploring all kinds of open-source projects, understanding what problems they solve and how they solve them.",

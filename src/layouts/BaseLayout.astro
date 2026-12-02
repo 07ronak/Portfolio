@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Footer from "../components/layout/Footer";
 import { site } from "../data/site";
@@ -124,7 +125,13 @@ const imageUrl = new URL(image.src, Astro.site).href;
       rel="preconnect"
       crossorigin="anonymous"
     />
-    <!-- Kalam is the only web font the site uses (see tailwind.config.mjs) -->
+    <!-- Manrope, for headings (self-hosted; see astro.config.mjs). Not
+         preloaded: the browser fetches it when headings need it, so it
+         doesn't compete with the hero photo. -->
+    <Font cssVariable="--font-manrope" />
+    <!-- Lora, for the hero line. Preloaded: it's the first text visitors see -->
+    <Font cssVariable="--font-lora" preload />
+    <!-- Kalam, used only by `font-kalam` (the 404 page) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap"
       rel="stylesheet"

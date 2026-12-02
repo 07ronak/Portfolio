@@ -3,6 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* `font-heading`: Manrope for the section headings and the About greeting;
+     the system font while it loads or if it can't */
+  --font-heading:
+    var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* `font-hero`: Lora (set up in astro.config.mjs) for the hero line */
+  --font-hero: var(--font-lora), Georgia, serif;
   --font-kalam: "Kalam", cursive;
 
   --animate-typing: typing 4s;

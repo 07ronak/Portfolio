@@ -71,7 +71,7 @@ const Contact = ({ endpoint }: ContactProps) => {
         {/* Contact Info - Left Side */}
         <div className="space-y-8">
           <div>
-            <h2 className="text-3xl font-bold tracking-normal text-gray-900 dark:text-gray-100 mb-8">
+            <h2 className="font-heading text-3xl font-bold tracking-normal text-gray-900 dark:text-gray-100 mb-8">
               Contact Me
             </h2>
             <div className="space-y-6">

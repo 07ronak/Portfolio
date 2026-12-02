@@ -154,7 +154,7 @@ const About = ({ greeting, intro, story, groups, education }: AboutContent) => (
     <div className="p-4 mb-6 leading-normal xl:grid xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:gap-14">
       {/* Text width is capped for comfortable reading */}
       <div className="max-w-3xl text-gray-600 dark:text-gray-400">
-        <h2 className="mb-2 text-2xl font-bold tracking-tight text-black dark:text-gray-200">
+        <h2 className="mb-2 font-heading text-2xl font-bold tracking-tight text-black dark:text-gray-200">
           {greeting}
         </h2>
         <p className="mb-6">
