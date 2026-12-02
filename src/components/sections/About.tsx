@@ -1,8 +1,18 @@
-import type { AboutContent, Skill } from "../../data/about";
+import type { AboutContent, Chip, ChipGroup, ToolIcon } from "../../data/about";
 import type { PageImage } from "../../lib/images";
 
-const noteClass = "text-sm text-gray-500 dark:text-gray-400 italic";
 const ruleClass = "border-gray-300 dark:border-gray-700";
+
+const chipStyles = {
+  primary: {
+    chip: "px-3 py-1 text-sm font-medium border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-gray-900/60 text-gray-800 dark:text-gray-100",
+    icon: "w-4 h-4",
+  },
+  secondary: {
+    chip: "px-2.5 py-0.5 text-xs border-dashed border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400",
+    icon: "w-3.5 h-3.5",
+  },
+};
 
 const Logo = ({
   image,
@@ -24,94 +34,150 @@ const Logo = ({
   />
 );
 
-/** One tool: name, optional (note) and optional logo, which may be a link. */
-const SkillItem = ({ name, note, logo }: Skill) => {
-  const image = logo && (
-    <Logo
-      image={logo.image}
-      alt={logo.alt}
-      className={`inline-block align-middle ${logo.className}`}
-    />
+/** Renders `*italic*` and `**bold**` inside a line of text. */
+const RichText = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) =>
+      part.startsWith("**") ? (
+        <strong key={i} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      ) : part.startsWith("*") ? (
+        <em key={i}>{part.slice(1, -1)}</em>
+      ) : (
+        part
+      ),
+    )}
+  </>
+);
+
+/**
+ * A tool's icon, with its dark-mode version if there is one. Without an icon
+ * file it shows an empty dashed slot of the same size, so adding the file
+ * later doesn't shift anything.
+ */
+const ChipIcon = ({ icon, size }: { icon?: ToolIcon; size: string }) => {
+  if (!icon) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`${size} shrink-0 rounded-full border border-dashed border-gray-300 dark:border-gray-600`}
+      />
+    );
+  }
+  const className = `${size} shrink-0 object-contain`;
+  return icon.dark ? (
+    <>
+      <Logo image={icon.light} alt="" className={`${className} dark:hidden`} />
+      <Logo
+        image={icon.dark}
+        alt=""
+        className={`${className} hidden dark:block`}
+      />
+    </>
+  ) : (
+    <Logo image={icon.light} alt="" className={className} />
   );
+};
+
+type ResolvedChip = Chip & { iconImage?: ToolIcon };
+
+/** One chip: optional icon, name and muted note; a link when it has `href`. */
+const ChipItem = ({
+  chip,
+  style,
+  icons,
+}: {
+  chip: ResolvedChip;
+  style: ChipGroup["style"];
+  icons: boolean;
+}) => {
+  const { chip: chipClass, icon: iconSize } = chipStyles[style];
+  const content = (
+    <>
+      {icons && <ChipIcon icon={chip.iconImage} size={iconSize} />}
+      {chip.name}
+      {chip.note && (
+        <span className="text-xs font-normal italic text-gray-500 dark:text-gray-400">
+          {chip.note}
+        </span>
+      )}
+    </>
+  );
+  const className = `inline-flex items-center gap-1.5 rounded-full border ${chipClass}`;
   return (
     <li>
-      <span>{name}</span>
-      {note && (
-        <>
-          {" "}
-          <span className={noteClass}>({note})</span>
-        </>
-      )}
-      {logo && (
-        <>
-          {" "}
-          {logo.href ? (
-            <a href={logo.href} target="_blank" rel="noopener noreferrer">
-              {image}
-            </a>
-          ) : (
-            <span>{image}</span>
-          )}
-        </>
+      {chip.href ? (
+        <a
+          href={chip.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${className} hover:border-gray-500 dark:hover:border-gray-400 transition-colors`}
+        >
+          {content}
+        </a>
+      ) : (
+        <span className={className}>{content}</span>
       )}
     </li>
   );
 };
 
+/** Group label, e.g. "BACKEND · my main thing". */
+const GroupTitle = ({ title, caption }: { title: string; caption: string }) => (
+  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+    {title}
+    <span className="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">
+      {" "}
+      · {caption}
+    </span>
+  </h3>
+);
+
+const Group = ({ title, caption, style, icons, chips }: ChipGroup) => (
+  <div>
+    <GroupTitle title={title} caption={caption} />
+    <ul className="flex flex-wrap gap-2">
+      {chips.map((chip) => (
+        <ChipItem key={chip.name} chip={chip} style={style} icons={icons} />
+      ))}
+    </ul>
+  </div>
+);
+
 const About = ({
   greeting,
   intro,
-  passion,
-  skillsHeading,
-  skills,
-  now,
-  interest,
+  story,
+  groups,
   education,
   closing,
 }: AboutContent) => (
   <div id="about" className="px-1 mb-24">
-    {/* Intro and tools, with the "Now" card beside them (below on phones) */}
-    <div className="flex flex-col md:flex-row justify-between">
-      <div className="max-sm:w-full md:w-4/5 mr-20 p-4 leading-normal">
-        <h2 className="mb-2 text-2xl font-bold tracking-tight">{greeting}</h2>
-        <p className="mb-3 text-gray-600 dark:text-gray-400">{intro}</p>
-        <p className="mb-3 text-gray-500 dark:text-gray-400">{passion}</p>
-        <p className="mb-2">{skillsHeading}</p>
-        <ul className="list-disc pl-5 space-y-1">
-          {skills.map((skill) => (
-            <SkillItem key={skill.name} {...skill} />
+    {/* Intro and story, with the groups below them (beside them from lg up) */}
+    <div className="p-4 mb-6 leading-normal lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+      {/* Text width is capped for comfortable reading */}
+      <div className="max-w-3xl text-gray-600 dark:text-gray-400">
+        <h2 className="mb-2 text-2xl font-bold tracking-tight text-black dark:text-gray-200">
+          {greeting}
+        </h2>
+        <p className="mb-6 text-lg">
+          <RichText text={intro} />
+        </p>
+        <div className="space-y-3">
+          {story.map((paragraph) => (
+            <p key={paragraph}>
+              <RichText text={paragraph} />
+            </p>
           ))}
-        </ul>
-      </div>
-
-      <div className="md:w-1/4 h-40 mt-8 p-5 border border-gray-500 rounded-lg shadow-xs">
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-gray-600 dark:text-gray-400">{now.title}</p>
-          {/* Pulsing "live" dot */}
-          <div className="relative inline-flex">
-            <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-          </div>
         </div>
-        <p className="mb-3 text-[9px] text-gray-400">{now.question}</p>
-        <p className="text-xs text-gray-500 dark:text-gray-400">{now.status}</p>
       </div>
-    </div>
 
-    <div className="mt-16 sm:mt-4 pb-6 text-center">
-      <hr className="dark:border-gray-700" />
-      <p className="mt-4 mb-6">
-        {interest.text}{" "}
-        <span className="bg-[linear-gradient(214deg,#ff4500,#ff7300)] bg-clip-text text-transparent">
-          {interest.book}
-        </span>
-        . {interest.prompt}{" "}
-        <a href={interest.url} className="underline">
-          {interest.url}
-        </a>
-        ♥.
-      </p>
-      <hr className="dark:border-gray-700" />
+      <div className="mt-8 lg:mt-2 space-y-6">
+        {groups.map((group) => (
+          <Group key={group.title} {...group} />
+        ))}
+      </div>
     </div>
 
     {education.map((entry) => (

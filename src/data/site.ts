@@ -4,7 +4,7 @@ export const site = {
   title: "Ronak Hingonia | Software Engineer",
   /** Search result snippet; keep it under ~155 characters. */
   description:
-    "Software engineer from Jaipur, India (IIT Gandhinagar). Full-stack projects in TypeScript, React, Next.js, Node.js and Google Cloud, plus notes and my CV.",
+    "Backend-first software engineer from Jaipur, India (IIT Gandhinagar), into system design and open source. Projects, technical notes and CV.",
   author: "Ronak Hingonia",
   jobTitle: "Software Engineer",
   location: { city: "Jaipur", country: "IN" },

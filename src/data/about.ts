@@ -1,24 +1,38 @@
 import type { ImageMetadata } from "astro";
-import bunLogo from "../assets/images/about/bun-logo.svg";
-import elysiaLogo from "../assets/images/about/elysia-logo.svg";
-import gcpLogo from "../assets/images/about/gcp-logo.png";
 import iitgnLogo from "../assets/images/about/iitgn-logo.svg";
 import { optimizedImage, type PageImage } from "../lib/images";
 
-interface Logo<TImage> {
-  image: TImage;
-  alt: string;
-  /** Makes the logo a link (opens in a new tab). */
-  href?: string;
-  /** Tailwind size classes. */
-  className: string;
+/** A tool's icon: the normal file, plus an optional dark-mode version. */
+export interface ToolIcon {
+  light: PageImage;
+  dark?: PageImage;
 }
 
-export interface Skill<TImage = PageImage> {
+/** One chip in a group. */
+export interface Chip {
   name: string;
-  /** Small italic aside shown in parentheses after the name. */
+  /**
+   * Icon file name (without extension) in src/assets/images/tools/, e.g.
+   * "nodejs" for nodejs.svg. Groups with `icons: true` show an empty slot
+   * until the file exists.
+   */
+  icon?: string;
+  /** Small muted aside inside the chip, e.g. "learning". */
   note?: string;
-  logo?: Logo<TImage>;
+  /** Makes the chip a link (opens in a new tab). */
+  href?: string;
+}
+
+/** A labelled row of chips in the right-hand column. */
+export interface ChipGroup<TIcon = ToolIcon> {
+  title: string;
+  /** Short muted text after the title. */
+  caption: string;
+  /** Primary groups get larger, full-color chips; secondary ones are smaller and muted. */
+  style: "primary" | "secondary";
+  /** Show an icon (or an empty icon slot) in each chip. */
+  icons: boolean;
+  chips: (Chip & { iconImage?: TIcon })[];
 }
 
 export interface Education<TImage = PageImage> {
@@ -30,73 +44,76 @@ export interface Education<TImage = PageImage> {
   logo: { image: TImage; alt: string };
 }
 
-export interface AboutContent<TImage = PageImage> {
+export interface AboutContent<TImage = PageImage, TIcon = ToolIcon> {
   greeting: string;
+  /** Text fields below support *italic* and **bold**. */
   intro: string;
-  passion: string;
-  skillsHeading: string;
-  skills: Skill<TImage>[];
-  /** The "Now" status card. */
-  now: { title: string; question: string; status: string };
-  /** Paragraph between the rules: `text` <book>. `prompt` <url>♥. */
-  interest: { text: string; book: string; prompt: string; url: string };
+  /** Paragraphs of the open-source story. */
+  story: string[];
+  groups: ChipGroup<TIcon>[];
   education: Education<TImage>[];
   /** Closing line between two rules at the end of the section. */
   closing: string;
 }
 
-const about: AboutContent<ImageMetadata> = {
+const about: AboutContent<ImageMetadata, never> = {
   greeting: "Hi,",
-  intro:
-    "I'm Ronak Hingonia, a versatile software engineer from Jaipur, India.",
-  passion:
-    "In a world driven by constant change, I am driven by my passion for new technologies, constantly seeking to understand and contribute to their potential.💪🏻",
-  skillsHeading: "My primary tools of choice includes:",
-  skills: [
-    { name: "JavaScript / TypeScript" },
-    { name: "Python" },
-    { name: "Go", note: "learning" },
-    {
-      name: "Google Cloud Platform",
-      logo: { image: gcpLogo, alt: "GCP Logo", className: "w-6 h-6" },
-    },
-    { name: "React/Next" },
-    { name: "Astro" },
-    {
-      name: "Node.js",
-      note: "I prefer Bun though",
-      logo: {
-        image: bunLogo,
-        alt: "Bun Logo",
-        href: "https://bun.sh/",
-        className: "w-6 h-6",
-      },
-    },
-    {
-      name: "Express",
-      note: "~~ Elysia",
-      logo: {
-        image: elysiaLogo,
-        alt: "Elysia logo",
-        href: "https://elysiajs.com/",
-        className: "w-5 h-5",
-      },
-    },
-    { name: "NoSQL: MongoDB" },
-    { name: "SQL: PostgreSQL + MySQL" },
-    { name: "Tailwind" },
+  intro: "I'm Ronak, a backend-first software engineer from Jaipur, India.",
+  story: [
+    "Cut to my LinkedIn About: My habit of asking *why* things work eventually led me to open source.",
+    "The more I explored, the more I realized how immensely powerful the open-source community is and how much it has contributed to the world. Today, I am a fan and I love exploring all kinds of open-source projects, understanding what problems they solve and how they solve them.",
+    "What fascinates me the most is how people from different parts of the world come together to solve a common problem. And with their combined knowledge and experience, nothing seems impossible.",
+    "And that's something I wanted to be a part of. Thus, I work on open-source projects of my own, trying to solve real-world problems and contribute something meaningful back to the community and society.",
   ],
-  now: {
-    title: "Now",
-    question: "What's that?",
-    status: "Probably learning something new :)",
-  },
-  interest: {
-    text: "Alongside development, I have a strong interest in Computer & Network Security. Currently revising the online textbook",
-    book: "CS 161: Computer Security",
-    prompt: "Try giving it a visit:",
-    url: "https://textbook.cs161.org/",
-  },
+  groups: [
+    {
+      title: "Backend",
+      caption: "my main thing",
+      style: "primary",
+      icons: true,
+      chips: [
+        { name: "TypeScript", icon: "typescript" },
+        { name: "JavaScript", icon: "javascript" },
+        { name: "Go", icon: "go", note: "learning" },
+        { name: "Python", icon: "python" },
+        { name: "Node.js", icon: "nodejs" },
+        { name: "Bun", icon: "bun", href: "https://bun.sh/" },
+        { name: "Express", icon: "express" },
+        { name: "Elysia", icon: "elysia", href: "https://elysiajs.com/" },
+        { name: "FastAPI", icon: "fastapi" },
+        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "MySQL", icon: "mysql" },
+        { name: "SQLite", icon: "sqlite" },
+        { name: "MongoDB", icon: "mongodb" },
+        { name: "Redis", icon: "redis", note: "learning" },
+        { name: "Docker", icon: "docker" },
+        { name: "Google Cloud", icon: "google-cloud" },
+      ],
+    },
+    {
+      title: "Frontend",
+      caption: "when the job needs it",
+      style: "secondary",
+      icons: true,
+      chips: [
+        { name: "React", icon: "react" },
+        { name: "Next.js", icon: "nextjs" },
+        { name: "Astro", icon: "astro" },
+        { name: "Tailwind CSS", icon: "tailwindcss" },
+      ],
+    },
+    {
+      title: "Strengths",
+      caption: "what I focus on",
+      style: "primary",
+      icons: false,
+      chips: [
+        { name: "Backend Development" },
+        { name: "System Design" },
+        { name: "Data Structures & Algorithms" },
+      ],
+    },
+  ],
   education: [
     {
       school: "Indian Institute of Technology Gandhinagar",
@@ -109,22 +126,50 @@ const about: AboutContent<ImageMetadata> = {
     },
   ],
   closing:
-    "Feel free to reach out to me if you have any projects in mind, or just to say hello.👋",
+    "Feel free to reach out to me if you have any projects in mind, or just to say hello.",
 };
 
-/** The About section, with its logos processed at build time. */
+/**
+ * Tool icons, found by file name in src/assets/images/tools/:
+ * `<icon>.svg` (or .png/.webp), plus an optional `<icon>.dark.svg` shown in
+ * dark mode instead (for logos that are black, like Next.js or Express).
+ */
+const iconFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/images/tools/*.{svg,png,webp}",
+  { eager: true },
+);
+
+const iconFile = (name: string, variant: "" | ".dark") =>
+  Object.entries(iconFiles).find(([path]) =>
+    new RegExp(`/${name}${variant.replace(".", "\\.")}\\.(svg|png|webp)$`).test(
+      path,
+    ),
+  )?.[1].default;
+
+async function resolveIcon(name?: string): Promise<ToolIcon | undefined> {
+  const light = name && iconFile(name, "");
+  if (!name || !light) return undefined;
+  const dark = iconFile(name, ".dark");
+  return {
+    light: await optimizedImage(light),
+    ...(dark && { dark: await optimizedImage(dark) }),
+  };
+}
+
+/** The About section, with its icons and logos processed at build time. */
 export async function getAbout(): Promise<AboutContent> {
   return {
     ...about,
-    skills: await Promise.all(
-      about.skills.map(async ({ logo, ...skill }) =>
-        logo
-          ? {
-              ...skill,
-              logo: { ...logo, image: await optimizedImage(logo.image) },
-            }
-          : skill,
-      ),
+    groups: await Promise.all(
+      about.groups.map(async (group) => ({
+        ...group,
+        chips: await Promise.all(
+          group.chips.map(async (chip) => ({
+            ...chip,
+            iconImage: group.icons ? await resolveIcon(chip.icon) : undefined,
+          })),
+        ),
+      })),
     ),
     education: await Promise.all(
       about.education.map(async ({ logo, ...entry }) => ({

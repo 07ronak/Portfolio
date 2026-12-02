@@ -31,9 +31,10 @@ scripts/
 └─ to-webp.ts               Lossless WebP converter (`bun run images:webp`)
 src/
 ├─ assets/images/           Images processed and fingerprinted by Astro
-│  ├─ about/                Logos used in the About section
+│  ├─ about/                IIT-GN logo (education card)
 │  ├─ leetcode/             "Kind words" reel: 1.webp, 2.webp, … (auto-discovered)
 │  ├─ projects/             Project cover images
+│  ├─ tools/                Tool icons for the About chips (by name, e.g. nodejs.svg)
 │  └─ profile.jpg           Hero photo
 ├─ components/
 │  ├─ layout/               Header, Footer, WelcomeMessage (page chrome)
@@ -42,7 +43,7 @@ src/
 ├─ data/                    All site content: edit these to update the site
 │  ├─ site.ts               Title, meta, nav links, social links, contact endpoint
 │  ├─ hero.ts               Name, role, company link, profile photo
-│  ├─ about.ts              About text, tools list, "Now" card, education
+│  ├─ about.ts              About intro, story, chip groups, education
 │  ├─ projects.ts           Project cards
 │  ├─ documents.ts          Document cards
 │  └─ leetcode.ts           LeetCode stats and profile links
@@ -97,7 +98,12 @@ src/
 - **LeetCode stats:** edit `leetcodeStats` in `src/data/leetcode.ts`.
 - **LeetCode reel screenshot:** add the next numbered file (e.g. `18.png`) to `src/assets/images/leetcode/`, then convert it. It's picked up automatically, in numeric order.
 - **Hero (role, company link, photo):** `src/data/hero.ts`.
-- **About text, tools, "Now" card, education:** `src/data/about.ts`. A tool can have a note and a logo (put logos in `src/assets/images/about/`).
+- **About intro, story, chips, education:** `src/data/about.ts`. Text fields accept `*italic*` and `**bold**`.
+  - The right-hand column is a list of `groups` (Backend, Frontend, Strengths). A `primary` group gets full-color chips, a `secondary` one smaller muted ones.
+  - A chip can have a `note` (e.g. "learning") and an `href` (makes it a link).
+- **Tool icons:** put the file in `src/assets/images/tools/`, named after the chip's `icon` value, e.g. `nodejs.svg` for `icon: "nodejs"`. It's picked up automatically; no code changes needed. Until a file exists, the chip shows an empty dashed slot of the same size.
+  - Formats: `.svg` (best), `.png` or `.webp`. Square images look best; they're shown at 16px (14px in the Frontend group).
+  - For logos that disappear on a dark background (black ones like Next.js or Express), also add a light version named `<icon>.dark.svg`, e.g. `nextjs.dark.svg`. It's shown in dark mode instead.
 - **Nav, social links, title, meta:** `src/data/site.ts`.
 
 ## Images
@@ -112,7 +118,7 @@ src/
 
 - **Social preview** (`og:image`, used by WhatsApp, LinkedIn, X, ...): generated at build time (`src/lib/seo.ts`) as a 1200px JPEG (about 65 KB) of the hero photo. Pages can pass their own with the layout's `image` prop.
 - **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`. The hero photo is resized to 480px with a 2x version for retina screens.
-- **About logos** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
+- **Tool icons and the IIT-GN logo** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
 
 ## Deployment
 

@@ -35,20 +35,32 @@ export async function getSocialImage(): Promise<SocialImage> {
 
 /** Topics for the profile data. Keep in step with the tools in src/data/about.ts. */
 const KNOWS_ABOUT = [
-  "JavaScript",
+  // Core strengths
+  "Backend Development",
+  "System Design",
+  "Data Structures and Algorithms",
+  "Open Source",
+  // Backend
   "TypeScript",
-  "Python",
+  "JavaScript",
   "Go",
-  "Google Cloud Platform",
-  "React",
-  "Next.js",
-  "Astro",
+  "Python",
   "Node.js",
   "Bun",
   "Express",
-  "MongoDB",
+  "Elysia",
+  "FastAPI",
   "PostgreSQL",
   "MySQL",
+  "SQLite",
+  "MongoDB",
+  "Redis",
+  "Docker",
+  "Google Cloud Platform",
+  // Frontend
+  "React",
+  "Next.js",
+  "Astro",
   "Tailwind CSS",
 ];
 
