@@ -45,7 +45,7 @@ function setTheme(dark: boolean) {
 const ThemeToggle = () => {
   const [dark, setDark] = useState(false);
 
-  // Track the real theme (it can also change with the device setting)
+  // Track the real theme (the page script sets it before this component loads)
   useEffect(() => {
     setDark(isDark());
     const observer = new MutationObserver(() => setDark(isDark()));

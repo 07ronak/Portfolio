@@ -112,7 +112,9 @@ const ChipItem = ({
           href={chip.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${className} hover:border-gray-500 dark:hover:border-gray-400 transition-colors`}
+          aria-label={`${chip.name} (opens in a new tab)`}
+          // Hover: the border darkens. Keyboard focus shows an outline.
+          className={`${className} transition-colors hover:border-gray-500 dark:hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500`}
         >
           {content}
         </a>

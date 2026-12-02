@@ -86,7 +86,7 @@ src/
 ## Light and dark mode
 
 - **Tailwind:** `dark:` utilities apply while `<html>` has the `dark` class (the `@custom-variant dark` line in `global.css`).
-- **First paint:** an inline script at the top of `<head>` in `BaseLayout.astro` sets that class before the page renders, so there's no flash of the wrong theme. A choice saved in `localStorage` (`theme`) wins. Otherwise it follows the device's light/dark setting, including live changes.
+- **Default and first paint:** the site is **dark by default**: `<html>` ships with the `dark` class, so even visitors without JavaScript get dark mode. A choice saved by the header toggle (`localStorage`, key `theme`) wins, and an inline script at the top of `<head>` in `BaseLayout.astro` applies it before the page renders, so there's no flash of the wrong theme. The device's light/dark setting is not used.
 - **Toggle:** `ThemeToggle.tsx`, at the top-left of the header, switches and saves the theme. The page crossfades using the View Transitions API, older browsers fade colors instead, and visitors who prefer reduced motion get an instant switch.
 - **Background:** colors are CSS variables in `src/styles/global.css` (`--bg-base`, `--bg-glow-1` … `--bg-glow-4`). Both themes share the gradient layout and animation; dark mode uses the same hues, deepened.
 - **Styling new elements:** give every color a `dark:` counterpart, e.g. `text-gray-600 dark:text-gray-400`.

@@ -31,19 +31,18 @@ const imageUrl = new URL(image.src, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--
-      Theme: applied before the page renders so it never flashes the wrong
-      colors. A choice saved by the header toggle wins; otherwise the device
-      setting is followed (including live changes to it).
+      Theme: dark by default (the class above, so it also applies without
+      JavaScript). A choice saved by the header toggle wins; it's applied
+      before the page renders, so it never flashes the wrong colors.
     -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const prefersDark = matchMedia("(prefers-color-scheme: dark)");
         const savedTheme = () => {
           try {
             const theme = localStorage.getItem("theme");
@@ -53,14 +52,10 @@ const imageUrl = new URL(image.src, Astro.site).href;
           }
         };
         const applyTheme = () => {
-          const theme =
-            savedTheme() ?? (prefersDark.matches ? "dark" : "light");
+          const theme = savedTheme() ?? "dark";
           root.classList.toggle("dark", theme === "dark");
         };
         applyTheme();
-        prefersDark.addEventListener("change", () => {
-          if (!savedTheme()) applyTheme();
-        });
         // Astro's <ClientRouter /> swaps the document on navigation
         document.addEventListener("astro:after-swap", applyTheme);
       })();
