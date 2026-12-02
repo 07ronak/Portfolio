@@ -33,7 +33,7 @@ src/
 ├─ assets/images/           Images processed and fingerprinted by Astro
 │  ├─ about/                IIT-GN logo (education card)
 │  ├─ leetcode/             "Kind words" reel: 1.webp, 2.webp, … (auto-discovered)
-│  ├─ projects/             Project cover images
+│  ├─ projects/             Project thumbnail sources (resized at build time)
 │  ├─ tools/                Tool icons for the About chips (by name, e.g. nodejs.svg)
 │  └─ profile.jpg           Hero photo
 ├─ components/
@@ -44,7 +44,7 @@ src/
 │  ├─ site.ts               Title, meta, nav links, social links, contact endpoint
 │  ├─ hero.ts               Name, role, company link, profile photo
 │  ├─ about.ts              About intro, story, chip groups, education
-│  ├─ projects.ts           Project cards
+│  ├─ projects.ts           Projects (shown sorted by GitHub stars)
 │  ├─ documents.ts          Document cards
 │  └─ leetcode.ts           LeetCode stats and profile links
 ├─ layouts/BaseLayout.astro <html>/<head>, SEO and link-preview tags, fonts, footer
@@ -67,7 +67,7 @@ src/
 - **Tailwind CSS v4** runs as a Vite plugin (`@tailwindcss/vite`, in `astro.config.mjs`). There is no `tailwind.config` file: the setup, custom fonts and animations (`@theme`) and the dark-mode variant all live at the top of `src/styles/global.css`. Its base layer also keeps three Tailwind v3 defaults: gray-200 borders, gray-400 placeholders and the hand cursor on buttons. Page-wide element styles go inside `@layer base`, so utility classes can still override them.
 - **Fonts:**
   - **Body text** uses Tailwind's default system font stack (Segoe UI on Windows, San Francisco on Apple devices, Roboto on Android), so it needs no download.
-  - **Manrope** is used for the section headings (My Documents, LeetCode Progress, Personal Projects, Contact Me), the About greeting ("Hi,") and the footer's "Made with Love and Coffee" line, through the `font-heading` class. Add `font-heading` to any other text to use it there too.
+  - **Manrope** is used for the section headings (My Documents, LeetCode Progress, Projects, Contact Me), the About greeting ("Hi,") and the footer's "Made with Love and Coffee" line, through the `font-heading` class. Add `font-heading` to any other text to use it there too.
   - It's loaded with Astro's Fonts API: the `fonts` list in `astro.config.mjs` downloads it at build time and serves it from this site (no request to Google). `<Font cssVariable="--font-manrope" />` in `BaseLayout.astro` adds it with a size-matched fallback, so text barely shifts while it loads. It's a single 24 KB variable-font file covering weights 200–800.
   - **Lora** (a serif, semibold) is used only for the name in the hero, "Ronak Hingonia,", through the `font-hero` class. It loads the same way as Manrope but is preloaded (`<Font cssVariable="--font-lora" preload />`), since it's the first text visitors see. It's a single 37 KB variable-font file.
   - **Kalam** (handwritten style, only for `font-kalam` on the 404 page) still loads from Google Fonts in `BaseLayout.astro`.
@@ -99,7 +99,12 @@ src/
 
 ## Updating content
 
-- **Project:** add an entry to `src/data/projects.ts` and its cover image to `src/assets/images/projects/`.
+- **Project:** add an entry to `src/data/projects.ts`.
+  - `repository`: the GitHub URL. The whole card links there, and the repo name (from the URL) is the card title.
+  - `description` (one or two lines), `tools`, `license` (e.g. "MIT").
+  - `stars` and `forks`: the repo's current counts. Projects are sorted by stars, most first; ties keep the listed order. A count of 0 isn't shown.
+  - `links` (optional): extra buttons like a live demo, each with a `label` and `href`.
+  - `image`: a screenshot or logo in `src/assets/images/projects/`, imported at the top of the file. It's shown as a small thumbnail beside the text (from 1024px wide up) and resized at build time, so the original can be large. Set `imageFit: "contain"` for logos, which should show whole instead of being cropped.
 - **Document:** put the PDF in `public/documents/` and add an entry to `src/data/documents.ts`.
 - **LeetCode stats:** edit `leetcodeStats` in `src/data/leetcode.ts`.
 - **LeetCode reel screenshot:** add the next numbered file (e.g. `18.png`) to `src/assets/images/leetcode/`, then convert it. It's picked up automatically, in numeric order.
@@ -114,16 +119,16 @@ src/
 
 ## Images
 
-- **Screenshots** (project covers, LeetCode reel) are stored as **lossless WebP**. They are pixel-identical to the original PNGs and much smaller, and they are served as-is. Convert new screenshots before adding them:
+- **Screenshots** (the LeetCode reel, project thumbnails) are stored as **lossless WebP**. They are pixel-identical to the original PNGs and much smaller, and they are served as-is. Convert new screenshots before adding them:
 
   ```sh
-  bun run images:webp src/assets/images/projects/my-project.png
+  bun run images:webp src/assets/images/leetcode/18.png
   ```
 
   The script replaces each file with a `.webp` next to it, and refuses to change anything if the result is not pixel-identical.
 
 - **Social preview** (`og:image`, used by WhatsApp, LinkedIn, X, ...): generated at build time (`src/lib/seo.ts`) as a 1200px JPEG (about 65 KB) of the hero photo. Pages can pass their own with the layout's `image` prop.
-- **Photos** (the hero photo, `botcam.png`) are kept in their original format, and Astro compresses them to WebP at build time. For a photo project cover, set `isPhoto: true` in `projects.ts`. The hero photo is resized to 480px with a 2x version for retina screens.
+- **Photos** (the hero photo) are kept in their original format, and Astro compresses them to WebP at build time. The hero photo is resized to 480px with a 2x version for retina screens.
 - **Tool icons and the IIT-GN logo** are processed like Astro's `<Image>`: PNGs become WebP, SVGs pass through unchanged.
 
 ## Deployment
