@@ -56,8 +56,8 @@ const projects: ProjectBase<ImageMetadata>[] = [
       "Prisma",
       "Neon",
     ],
-    stars: 11,
-    forks: 4,
+    stars: 0,
+    forks: 0,
     license: "MIT",
     links: [
       {
