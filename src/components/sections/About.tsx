@@ -5,11 +5,11 @@ const ruleClass = "border-gray-300 dark:border-gray-700";
 
 const chipStyles = {
   primary: {
-    chip: "px-3 py-1 text-sm font-medium border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-gray-900/60 text-gray-800 dark:text-gray-100",
+    chip: "px-3 py-1 text-sm font-medium border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-gray-900/60 text-gray-800 dark:text-stone-200",
     icon: "w-4 h-4",
   },
   secondary: {
-    chip: "px-2.5 py-0.5 text-xs border-dashed border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400",
+    chip: "px-2.5 py-0.5 text-xs border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400",
     icon: "w-3.5 h-3.5",
   },
 };
@@ -145,23 +145,17 @@ const Group = ({ title, caption, style, icons, chips }: ChipGroup) => (
   </div>
 );
 
-const About = ({
-  greeting,
-  intro,
-  story,
-  groups,
-  education,
-  closing,
-}: AboutContent) => (
+const About = ({ greeting, intro, story, groups, education }: AboutContent) => (
   <div id="about" className="px-1 mb-24">
-    {/* Intro and story, with the groups below them (beside them from lg up) */}
-    <div className="p-4 mb-6 leading-normal lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+    {/* Intro and story, with the groups below them. From xl up the groups sit
+        beside them, aligned to the bottom so both columns end on the same line */}
+    <div className="p-4 mb-6 leading-normal xl:grid xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:gap-14">
       {/* Text width is capped for comfortable reading */}
       <div className="max-w-3xl text-gray-600 dark:text-gray-400">
         <h2 className="mb-2 text-2xl font-bold tracking-tight text-black dark:text-gray-200">
           {greeting}
         </h2>
-        <p className="mb-6 text-lg">
+        <p className="mb-6">
           <RichText text={intro} />
         </p>
         <div className="space-y-3">
@@ -173,7 +167,7 @@ const About = ({
         </div>
       </div>
 
-      <div className="mt-8 lg:mt-2 space-y-6">
+      <div className="mt-8 xl:mt-0 xl:self-end space-y-6">
         {groups.map((group) => (
           <Group key={group.title} {...group} />
         ))}
@@ -210,13 +204,7 @@ const About = ({
       </div>
     ))}
 
-    <div className="flex items-center justify-center mt-12 w-full">
-      <hr className={`grow ${ruleClass}`} />
-      <p className="text-gray-500 dark:text-gray-400 font-kalam text-center">
-        {closing}
-      </p>
-      <hr className={`grow ${ruleClass}`} />
-    </div>
+    <hr className={`mt-12 ${ruleClass}`} />
   </div>
 );
 

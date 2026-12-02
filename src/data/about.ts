@@ -52,8 +52,6 @@ export interface AboutContent<TImage = PageImage, TIcon = ToolIcon> {
   story: string[];
   groups: ChipGroup<TIcon>[];
   education: Education<TImage>[];
-  /** Closing line between two rules at the end of the section. */
-  closing: string;
 }
 
 const about: AboutContent<ImageMetadata, never> = {
@@ -125,8 +123,6 @@ const about: AboutContent<ImageMetadata, never> = {
       logo: { image: iitgnLogo, alt: "IIT-GN Logo" },
     },
   ],
-  closing:
-    "Feel free to reach out to me if you have any projects in mind, or just to say hello.",
 };
 
 /**
