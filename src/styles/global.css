@@ -5,8 +5,7 @@
 @theme {
   /* `font-heading`: Manrope for the section headings and the About greeting;
      the system font while it loads or if it can't */
-  --font-heading:
-    var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   /* `font-hero`: Lora (set up in astro.config.mjs) for the name in the hero */
   --font-hero: var(--font-lora), Georgia, serif;
@@ -76,11 +75,11 @@
  * deepened on a near-black base.
  */
 :root {
-  --bg-base: hsla(180, 1%, 97%, 1);
-  --bg-glow-1: hsla(218, 98%, 94%, 1); /* blue */
-  --bg-glow-2: hsla(39, 95%, 94%, 1); /* amber */
-  --bg-glow-3: hsla(271, 77%, 94%, 1); /* violet */
-  --bg-glow-4: hsla(197, 87%, 94%, 1); /* cyan, also the welcome splash */
+  --bg-base: hsla(197, 85%, 86%, 1);
+  --bg-glow-1: hsla(218, 90%, 87%, 1); /* blue */
+  --bg-glow-2: hsla(39, 92%, 86%, 1); /* amber */
+  --bg-glow-3: hsla(271, 75%, 89%, 1); /* violet */
+  --bg-glow-4: hsla(197, 85%, 86%, 1); /* cyan, also the welcome splash */
 }
 
 :root.dark {
