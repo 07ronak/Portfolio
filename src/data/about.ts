@@ -20,8 +20,6 @@ export interface Chip {
   icon?: string;
   /** Small muted aside inside the chip, e.g. "learning". */
   note?: string;
-  /** Makes the chip a link (opens in a new tab). */
-  href?: string;
 }
 
 /** A labelled row of chips in the right-hand column. */
@@ -74,43 +72,37 @@ const about: AboutContent<ImageMetadata, never> = {
         {
           name: "TypeScript",
           icon: "typescript",
-          href: "https://www.typescriptlang.org/",
         },
         {
           name: "JavaScript",
           icon: "javascript",
-          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
         },
-        { name: "Go", icon: "go", note: "learning", href: "https://go.dev/" },
-        { name: "Python", icon: "python", href: "https://www.python.org/" },
-        { name: "Node.js", icon: "nodejs", href: "https://nodejs.org/" },
-        { name: "Bun", icon: "bun", href: "https://bun.sh/" },
-        { name: "Express", icon: "express", href: "https://expressjs.com/" },
-        { name: "Elysia", icon: "elysia", href: "https://elysiajs.com/" },
+        { name: "Go", icon: "go", note: "learning" },
+        { name: "Python", icon: "python" },
+        { name: "Node.js", icon: "nodejs" },
+        { name: "Bun", icon: "bun" },
+        { name: "Express", icon: "express" },
+        { name: "Elysia", icon: "elysia" },
         {
           name: "FastAPI",
           icon: "fastapi",
-          href: "https://fastapi.tiangolo.com/",
         },
         {
           name: "PostgreSQL",
           icon: "postgresql",
-          href: "https://www.postgresql.org/",
         },
-        { name: "MySQL", icon: "mysql", href: "https://www.mysql.com/" },
-        { name: "SQLite", icon: "sqlite", href: "https://www.sqlite.org/" },
-        { name: "MongoDB", icon: "mongodb", href: "https://www.mongodb.com/" },
+        { name: "MySQL", icon: "mysql" },
+        { name: "SQLite", icon: "sqlite" },
+        { name: "MongoDB", icon: "mongodb" },
         {
           name: "Redis",
           icon: "redis",
           note: "learning",
-          href: "https://redis.io/",
         },
-        { name: "Docker", icon: "docker", href: "https://www.docker.com/" },
+        { name: "Docker", icon: "docker" },
         {
           name: "Google Cloud",
           icon: "google-cloud",
-          href: "https://cloud.google.com/",
         },
       ],
     },
@@ -120,13 +112,12 @@ const about: AboutContent<ImageMetadata, never> = {
       style: "secondary",
       icons: true,
       chips: [
-        { name: "React", icon: "react", href: "https://react.dev/" },
-        { name: "Next.js", icon: "nextjs", href: "https://nextjs.org/" },
-        { name: "Astro", icon: "astro", href: "https://astro.build/" },
+        { name: "React", icon: "react" },
+        { name: "Next.js", icon: "nextjs" },
+        { name: "Astro", icon: "astro" },
         {
           name: "Tailwind CSS",
           icon: "tailwindcss",
-          href: "https://tailwindcss.com/",
         },
       ],
     },

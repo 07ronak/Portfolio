@@ -82,7 +82,7 @@ const ChipIcon = ({ icon, size }: { icon?: ToolIcon; size: string }) => {
 
 type ResolvedChip = Chip & { iconImage?: ToolIcon };
 
-/** One chip: optional icon, name and muted note; a link when it has `href`. */
+/** One chip: optional icon, name and muted note. */
 const ChipItem = ({
   chip,
   style,
@@ -104,23 +104,17 @@ const ChipItem = ({
       )}
     </>
   );
-  const className = `inline-flex items-center gap-1.5 rounded-full border ${chipClass}`;
+  // Tool chips (the groups with icons): the border darkens on hover
+  const hover = icons
+    ? " transition-colors hover:border-gray-500 dark:hover:border-gray-400"
+    : "";
   return (
     <li>
-      {chip.href ? (
-        <a
-          href={chip.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${chip.name} (opens in a new tab)`}
-          // Hover: the border darkens. Keyboard focus shows an outline.
-          className={`${className} transition-colors hover:border-gray-500 dark:hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500`}
-        >
-          {content}
-        </a>
-      ) : (
-        <span className={className}>{content}</span>
-      )}
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-full border ${chipClass}${hover}`}
+      >
+        {content}
+      </span>
     </li>
   );
 };

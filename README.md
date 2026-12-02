@@ -106,7 +106,7 @@ src/
 - **Hero (role, company link, photo):** `src/data/hero.ts`.
 - **About intro, story, chips, education:** `src/data/about.ts`. Text fields accept `*italic*` and `**bold**`.
   - The right-hand column is a list of `groups` (Backend, Frontend, Strengths). A `primary` group gets full-color chips, a `secondary` one smaller muted ones.
-  - A chip can have a `note` (e.g. "learning") and an `href` (makes it a link).
+  - A chip can have a `note` (e.g. "learning"). Tool chips aren't links; their border darkens on hover.
 - **Tool icons:** put the file in `src/assets/images/tools/`, named after the chip's `icon` value, e.g. `nodejs.svg` for `icon: "nodejs"`. It's picked up automatically; no code changes needed. Until a file exists, the chip shows an empty dashed slot of the same size.
   - Formats: `.svg` (best), `.png` or `.webp`. Square images look best; they're shown at 16px (14px in the Frontend group).
   - For logos that disappear on a dark background (black ones like Next.js or Express), also add a light version named `<icon>.dark.svg`, e.g. `nextjs.dark.svg`. It's shown in dark mode instead.
