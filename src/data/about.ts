@@ -59,7 +59,7 @@ const about: AboutContent<ImageMetadata, never> = {
   story: [
     "Cut to my LinkedIn About: My habit of asking *why* things work eventually led me to open source.",
     "The more I explored, the more I realized how immensely powerful the open-source community is and how much it has contributed to the world. Today, I am a fan and I love exploring all kinds of open-source projects, understanding what problems they solve and how they solve them.",
-    "What fascinates me the most is how people from different parts of the world come together to solve a common problem. And with their combined knowledge and experience, nothing seems impossible.",
+    "What fascinates me the most is how people from different parts of the world come together to solve a common problem. And with their combined knowledge and experience, nothing seems impossible!",
     "And that's something I wanted to be a part of. Thus, I work on open-source projects of my own, trying to solve real-world problems and contribute something meaningful back to the community and society.",
   ],
   groups: [

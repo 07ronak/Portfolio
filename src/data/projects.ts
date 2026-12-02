@@ -56,8 +56,8 @@ const projects: ProjectBase<ImageMetadata>[] = [
       "Prisma",
       "Neon",
     ],
-    stars: 0,
-    forks: 0,
+    stars: 11,
+    forks: 4,
     license: "MIT",
     links: [
       {
@@ -190,9 +190,9 @@ export async function getProjects(): Promise<Project[]> {
   return Promise.all(
     sorted.map(async (project) => ({
       ...project,
-      // Thumbnail: 208px wide on screen, with a 2x version for retina
+      // Thumbnail: 240px wide on screen, with a 2x version for retina
       image: await optimizedImage(project.image, {
-        width: 208,
+        width: 240,
         densities: [1, 2],
       }),
     })),

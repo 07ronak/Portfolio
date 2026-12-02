@@ -7,8 +7,8 @@ const Projects = ({ projects }: { projects: Project[] }) => (
   <div className="container mx-auto py-8" id="projects">
     <SectionHeading title="Projects" />
 
-    {/* One column, at a comfortable reading width */}
-    <ul className="mx-auto max-w-4xl space-y-5">
+    {/* One column at a comfortable reading width; thin lines between projects */}
+    <ul className="mx-auto max-w-4xl divide-y divide-gray-200 dark:divide-gray-800">
       {projects.map((project) => (
         <li key={repoName(project)}>
           <ProjectCard project={project} />
