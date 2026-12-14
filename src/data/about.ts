@@ -112,7 +112,7 @@ const about: AboutContent<ImageMetadata, never> = {
       style: "secondary",
       icons: true,
       chips: [
-        { name: "React", icon: "react" },
+        { name: "React.js", icon: "react" },
         { name: "Next.js", icon: "nextjs" },
         { name: "Astro", icon: "astro" },
         {

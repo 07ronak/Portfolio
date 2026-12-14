@@ -20,11 +20,11 @@ export interface LeetCodeLinks {
 }
 
 export const leetcodeStats: LeetCodeStats = {
-  easy: { solved: 276, total: 968 },
-  medium: { solved: 429, total: 2121 },
-  hard: { solved: 136, total: 979 },
-  acceptanceRate: 74.67,
-  submissions: 3613,
+  easy: { solved: 289, total: 980 },
+  medium: { solved: 469, total: 2162 },
+  hard: { solved: 153, total: 10000 },
+  acceptanceRate: 74.4,
+  submissions: 3804,
 };
 
 export const leetcodeLinks: LeetCodeLinks = {
