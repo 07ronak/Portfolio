@@ -22,7 +22,7 @@ export interface LeetCodeLinks {
 export const leetcodeStats: LeetCodeStats = {
   easy: { solved: 289, total: 980 },
   medium: { solved: 469, total: 2162 },
-  hard: { solved: 153, total: 10000 },
+  hard: { solved: 153, total: 1000 },
   acceptanceRate: 74.4,
   submissions: 3804,
 };
